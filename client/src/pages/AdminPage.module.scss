@@ -1,0 +1,260 @@
+@use '../styles/globals' as *;
+@use '../styles/styles' as *;
+
+.pageContainer {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+
+  .contentContainer {
+    z-index: $z-index-high;
+    width: 90%;
+    height: calc(100% - 20vh);
+    @include flexColumn();
+    color: color($color-background, 50);
+    margin-top: 10vh;
+
+    .content {
+      width: 100%;
+      height: 100%;
+      @include flexColumn();
+      @include paddingX(lg);
+      align-items: center;
+
+      .navigation {
+        margin-bottom: auto;
+        @include flexRow();
+        width: 100%;
+        justify-content: center;
+        margin-bottom: spacing(4);
+        height: max-content;
+        max-height: 20%;
+        @include paddingY(sm);
+
+        .title {
+          @include marginRightAuto;
+          color: color($color-background, 50);
+          @include font-share-tech-mono(3xl);
+          transition: all 0.3s ease;
+
+          mark {
+            @include paddingX(sm);
+            @include paddingY(xs);
+            border-radius: rounded(md);
+            background-color: color($color-primary, 500, 0.6);
+            color: color($color-background, 50);
+            border-radius: rounded(sm);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+
+            &:hover {
+              background-color: color($color-primary, 500, 0.3);
+              border-color: color($color-primary, 500, 0.7);
+            }
+          }
+        }
+
+        .navLinks {
+          @include flexRow(lg);
+          margin-left: spacing(4);
+          @include flexCenter;
+          @include marginLeftAuto;
+
+          .vertical {
+            flex: 0 0 auto;
+            width: 2px;
+            height: 20%;
+            background-color: color($color-background, 50, 0.5);
+            border-radius: rounded(full);
+          }
+
+          .navLink {
+            position: relative;
+            color: color($color-background, 100);
+            text-decoration: none;
+            font-weight: bold;
+            @include paddingX(md);
+            @include flexRow(sm);
+            @include flexCenter;
+            transition: all 0.3s ease;
+            @include paddingY(xs);
+            @include font-share-tech-mono(md);
+
+            .navIcon {
+              margin-right: spacing(1);
+              color: color($color-primary, 100);
+              transition: all 0.3s ease;
+            }
+
+            &::after {
+              position: absolute;
+              bottom: 0;
+              content: '';
+              display: block;
+              width: 0;
+              height: 1px;
+              border-radius: rounded(full);
+              margin: 0 auto;
+              background: color($color-background, 100);
+              transition: width 0.3s;
+            }
+
+            &:hover {
+              color: color($color-primary, 300);
+
+              .navIcon {
+                color: color($color-primary, 300);
+              }
+
+              &::after {
+                background-color: color($color-primary, 300);
+                width: 90%;
+              }
+            }
+          }
+
+          .scraperButton {
+            position: relative;
+            color: color($color-background, 100);
+            background-color: color($color-primary, 500);
+            font-weight: bold;
+            @include paddingX(md);
+            @include paddingY(sm);
+            @include flexRow(sm);
+            @include flexCenter;
+            transition: all 0.3s ease;
+            @include font-share-tech-mono(md);
+            cursor: pointer;
+
+            .navIcon {
+              margin-right: spacing(1);
+              color: color($color-primary, 100);
+              transition: all 0.3s ease;
+            }
+
+            &:hover {
+              background-color: color($color-primary, 300);
+              color: color($color-primary, 600);
+
+              .navIcon {
+                color: color($color-primary, 600);
+              }
+            }
+          }
+        }
+      }
+
+      .contentBody {
+        max-height: 75%;
+        @include marginYAuto;
+        @include flexColumn(md);
+
+        .searchBar {
+          width: 50%;
+          align-self: flex-end;
+        }
+      }
+
+    //   .vertical {
+    //     flex: 0 0 auto;
+    //     width: 2px;
+    //     height: 100%;
+    //     background-color: color($color-background, 50, 0.5);
+    //     border-radius: rounded(full);
+    //   }
+
+    //   .section {
+    //     @include flexColumn();
+    //     @include paddingX(md);
+    //     @include paddingY(sm);
+    //     max-height: 100%;
+
+    //     .horizontal {
+    //       flex: 0 0 auto;
+    //       height: 2px;
+    //       width: 100%;
+    //       background-color: color($color-background, 50, 0.5);
+    //       border-radius: rounded(full);
+    //       @include marginY(md);
+    //     }
+
+    //     .header {
+    //       @include flexRow(md);
+    //       width: 100%;
+    //       background-color: color($color-primary, 500, 0.3);
+
+    //       .headerItem {
+    //         flex: 1 1 auto;
+    //         text-align: center;
+    //         font-weight: bold;
+    //         @include flexRow(md);
+    //         justify-content: center;
+    //         align-items: center;
+
+    //         .icon {
+    //           color: color($color-primary, 200);
+    //         }
+    //       }
+    //     }
+    //   }
+
+    //   .matchSection {
+    //     flex: 1 1 auto;
+    //     max-height: 100%;
+
+    //     .matchesContainer {
+    //       min-height: 45%;
+    //       max-height: 100%;
+    //       @include flexColumn(sm);
+    //       overflow: auto;
+
+    //       .categories {
+    //         @include flexRow(xs);
+    //         flex-wrap: wrap;
+    //         justify-content: center;
+          
+    //         .categoryTag {
+    //           @include font-share-tech-mono(xs);
+    //         }
+    //       }
+    //     }
+
+    //     .currentMatchContainer {
+    //       flex: 1 1 auto;
+    //       max-height: 50%;
+        
+    //       .currentMatch {
+    //         height: 100%;
+    //         overflow-y: auto;
+    //       }
+    //     }
+    //   }
+
+    //   .questionsSection {
+    //     flex: 2 1 auto;
+
+    //     .questionsContainer {
+    //       flex: 2 1 auto;
+    //       @include flexColumn(sm);
+    //       max-height: 65%;
+
+    //       .answers {
+    //         @include flexRow(xs);
+    //         flex-wrap: wrap;
+    //         justify-content: center;
+          
+    //         .answerTag {
+    //           @include font-share-tech-mono(xs);
+    //         }          
+    //       }
+    //     }
+
+    //     .categoriesContainer {
+    //       flex: 1 1 auto;
+    //       max-height: 30%;
+    //     }
+    //   }
+    // }
+    }
+  }
+}

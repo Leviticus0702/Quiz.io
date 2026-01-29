@@ -1,0 +1,15 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.container {
+  background-color: color($color-background, 400, 0.3);
+  border: 2px solid color($color-background, 50, 0.4);
+  border-radius: rounded(lg);
+  backdrop-filter: blur(0);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: color($color-background, 400, 0.3);
+    backdrop-filter: blur(spacing(0.25));
+  }
+}

@@ -1,0 +1,16 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.container {
+  @include flexRow(md);
+  @include flexCenter;
+  @include paddingY(md);
+  @include paddingX(lg);
+  background-color: color($color-background, 500);
+  border-radius: rounded(lg);
+
+  h2 {
+    @include font-share-tech-mono(2xl);
+    color: color($color-background, 50);
+  }
+}

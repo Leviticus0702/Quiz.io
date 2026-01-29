@@ -1,0 +1,207 @@
+@use '../styles/globals' as *;
+@use '../styles/styles' as *;
+
+.resultsPage {
+  display: flex;
+  @include flexCenter;
+  width: 100%;
+  height: 100%;
+  margin-top: auto;
+  z-index: $z-index-low;
+
+  @include respond-to(mobile) {
+    heigh: 100dvh;
+    width: 100dvw;
+  }
+
+  .resultsContainer {
+    max-width: 90%;
+    max-height: 90%;
+    background-color: color($color-background, 400);
+    border-radius: rounded(lg);
+    @include flexColumn(lg);
+    @include padding(lg);
+    align-items: center;
+    justify-content: flex-start;
+
+    @include respond-to(mobile) {
+      height: 100%;
+      max-height: 100%;
+      width: 100%;
+      max-width: 100%;
+      background-color: color($color-background, 500, 0.5);
+      @include padding(md);
+      border-radius: 0;
+    }
+
+    .header {
+      @include flexRow(sm);
+      width: 100%;
+      @include flexCenter;
+
+      h1 {
+        @include font-share-tech-mono(3xl);
+        color: color($color-background, 50);
+        margin: 0;
+      }
+
+      .backButton {
+        @include marginLeftAuto;
+        background-color: color($color-primary, 500);
+        color: color($color-background, 50);
+        height: min-content;
+
+        &:hover {
+          background-color: color($color-primary, 600);
+        }
+      }
+    }
+
+    .podiumContainer {
+      height: spacing(60);
+      width: 100%;
+
+      .podium {
+        height: 100%;
+        @include flexRow(lg);
+        align-items: flex-end;
+        justify-content: space-between;
+        width: 50vw;
+        --icon-size: #{spacing(xl)};
+        @include paddingTop(xl);
+
+        @include respond-to(mobile) {
+          width: 100%;
+        }
+
+        .podiumPlace {
+          flex: 1 1 auto;
+          @include flexColumn();
+          align-items: center;
+          justify-content: space-between;
+          position: relative;
+          border-radius: rounded(md);
+          height: 0%;
+          background-color: color($color-primary, 500);
+          opacity: 0;
+          @include paddingTop(sm);
+          @include paddingBottom(sm);
+        }
+
+        .firstPlace {
+          animation: firstPlaceRise 1s ease-out forwards 4s;
+
+          .rankIcon {
+            animation: jumpSpin 0.5s ease-out forwards 4.9s;
+          }
+        }
+
+        .secondPlace {
+          animation: secondPlaceRise 1s ease-out forwards 2s;
+
+          .rankIcon {
+            animation: jumpSpin 0.5s ease-out forwards 2.9s;
+          }
+        }
+
+        .thirdPlace {
+          animation: thirdPlaceRise 1s ease-out forwards;
+
+          .rankIcon {
+            animation: jumpSpin 0.5s ease-out forwards 0.9s;
+          }
+        }
+
+        .rankIcon {
+          position: absolute;
+          top: calc(spacing(xs) - var(--icon-size));
+          left: 50%;
+          filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 1));
+          width: 0; height: 0;
+
+          // Set base positioning
+          --base-transform: translateX(-50%);
+          transform: var(--base-transform);
+          transform-origin: center center;
+        }
+
+        .avatarPlaceholder {
+          position: absolute;
+          top: calc(spacing(md) - var(--icon-size));
+          left: 80%;
+          background-color: transparent;
+          width: calc(var(--icon-size) * 0.6);
+          height: calc(var(--icon-size) * 0.8);
+
+          // Set base positioning
+          --base-transform: translateX(-50%);
+          transform: var(--base-transform);
+          transform-origin: center center;
+        }
+
+        .score {
+          @include font-share-tech-mono(lg);
+          color: color($color-background, 50);
+        }
+
+        .username {
+          @include font-share-tech-mono(xl);
+          color: color($color-background, 50);
+          text-align: center;
+          margin-top: spacing(2);
+        }
+      }
+    }
+  }
+}
+
+@keyframes firstPlaceRise {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 100%;
+    opacity: 1;
+  }
+}
+@keyframes secondPlaceRise {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 75%;
+    opacity: 1;
+  }
+}
+@keyframes thirdPlaceRise {
+  0% {
+    height: 0%;
+  }
+  100% {
+    height: 50%;
+    opacity: 1;
+  }
+}
+@keyframes jumpSpin {
+  0% {
+    transform: var(--base-transform) translateY(0) rotateY(0deg) rotateX(0deg);
+    width: calc(var(--icon-size) * 0.1);
+    height: calc(var(--icon-size) * 0.1);
+  }
+  25% {
+    transform: var(--base-transform) translateY(-20px) rotateY(90deg) rotateX(15deg);
+  }
+  50% {
+    transform: var(--base-transform) translateY(-30px) rotateY(180deg) rotateX(0deg);
+    width: calc(var(--icon-size) * 1.2);
+    height: calc(var(--icon-size) * 1.2);
+  }
+  75% {
+    transform: var(--base-transform) translateY(-20px) rotateY(270deg) rotateX(-15deg);
+  }
+  100% {
+    transform: var(--base-transform) translateY(0) rotateY(360deg) rotateX(0deg);
+    width: calc(var(--icon-size) * 1);
+    height: calc(var(--icon-size) * 1);
+  }
+}

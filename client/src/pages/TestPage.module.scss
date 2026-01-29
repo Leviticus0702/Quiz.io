@@ -1,0 +1,62 @@
+@use '../styles/styles' as *;
+@use '../styles/globals' as *;
+
+.container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: $z-index-low;
+  display: flex;
+  @include flexCenter;
+
+  .iconContainer {
+    @include flexCenter;
+    background-color: color($color-background);
+    z-index: $z-index-modal;
+    position: fixed;
+    @include padding(sm);
+    top: spacing(sm);
+    left: spacing(sm);
+    border-radius: rounded(lg);
+    transition: all 0.2s ease-in-out;
+
+    .icon {
+      height: spacing(7);
+      width: spacing(7);
+      animation: spin 2s linear infinite;
+      color: color($color-primary, 300);
+    }
+
+    &:hover {
+      background-color: color($color-background, 450);
+      cursor: pointer;
+      transform: scale(1.05);
+    }
+  }
+
+  .errorBanner {
+    position: fixed;
+    top: spacing(xl);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: $z-index-modal + 1;
+    background-color: color($color-error, 500);
+    color: color($color-background, 50);
+    @include padding(md);
+    border-radius: rounded(lg);
+    @include font-share-tech-mono(md);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s ease-out;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

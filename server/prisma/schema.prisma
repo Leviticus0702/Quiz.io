@@ -1,0 +1,154 @@
+// This is your Prisma schema file,// learn more about it in the docs: https://pris.ly/d/prisma-schema// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+generator client { 
+   provider = "prisma-client-js"
+}
+
+datasource db {  
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  }
+// ===== USER MANAGEMENT =====
+model User {  
+  id          Int      @id @default(autoincrement()) 
+   username    String   @unique 
+    email       String   @unique
+      password    String   // bcrypt hashed
+        avatar      String?  // Optional avatar URL
+          dateJoined  DateTime @default(now()) 
+           rememberMe  Boolean  @default(false)    
+           // Relationships 
+            matchParticipations MatchParticipant[] 
+             createdMatches      Match[]            @relation("MatchCreator")   
+             // @@map("users")
+              } 
+// ===== CATEGORY MANAGEMENT =====
+model Category {  
+  id          Int      @id @default(autoincrement())
+  name        String   @unique 
+  description String?  
+  isActive    Boolean  @default(true)  
+  createdAt   DateTime @default(now())    
+// Relationships
+  questions   Question[]
+  matches     Match[]
+     // @@map("categories")
+}
+// ===== MATCH MANAGEMENT =====
+model Match {
+  id          Int         @id @default(autoincrement())
+  title       String      @unique
+  categoryId  Int
+  creatorId   Int
+  status      MatchStatus @default(WAITING)
+  maxPlayers  Int         @default(4)
+  isPublic    Boolean     @default(true)
+  startTime   DateTime?
+  endTime     DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  
+  // Relationships
+  category     Category            @relation(fields: [categoryId], references: [id])
+  creator      User                @relation("MatchCreator", fields: [creatorId], references: [id])
+  participants MatchParticipant[]
+  questions    MatchQuestion[]
+  
+  //@@map("matches")
+}
+
+// ===== MATCH PARTICIPATION (Many-to-Many with additional data) =====
+model MatchParticipant {
+  id         Int      @id @default(autoincrement())
+  matchId    Int
+  userId     Int
+  score      Int      @default(0)
+  joinedAt   DateTime @default(now())
+  finishedAt DateTime?
+  
+  // Relationships
+  match      Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers    UserAnswer[]
+  
+  @@unique([matchId, userId]) // Prevent duplicate participations
+  //@@map("match_participants")
+}
+
+// ===== QUESTION MANAGEMENT =====
+model Question {
+  id           Int        @id @default(autoincrement())
+  categoryId   Int
+  difficulty   Int        // 1-5 GTA stars
+  questionText String
+  explanation  String?    // Optional explanation for the answer
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  
+  // Relationships
+  category     Category       @relation(fields: [categoryId], references: [id])
+  answers      Answer[]
+  matchQuestions MatchQuestion[]
+  userAnswers  UserAnswer[]
+  
+  //@@map("questions")
+}
+
+// ===== ANSWER MANAGEMENT (Separate table for proper normalization) =====
+model Answer {
+  id         Int     @id @default(autoincrement())
+  questionId Int
+  answerText String
+  isCorrect  Boolean @default(false)
+  order      Int     // For answer ordering
+  
+  // Relationships
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userAnswers UserAnswer[]
+  
+  @@unique([questionId, order]) // Ensure unique ordering per question
+  //@@map("answers")
+}
+
+// ===== MATCH QUESTIONS (Many-to-Many with ordering) =====
+model MatchQuestion {
+  id         Int @id @default(autoincrement())
+  matchId    Int
+  questionId Int
+  order      Int // Question order in the match
+  points     Int @default(100) // Points for this question in this match
+  
+  // Relationships
+  match      Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  
+  @@unique([matchId, questionId]) // Prevent duplicate questions in same match
+  @@unique([matchId, order])      // Ensure unique ordering per match
+  //@@map("match_questions")
+}
+
+// ===== USER ANSWERS (Track user responses) =====
+model UserAnswer {
+  id            Int      @id @default(autoincrement())
+  participantId Int
+  questionId    Int
+  answerId      Int?     // Null if no answer provided
+  timeSpent     Int?     // Time in seconds
+  answeredAt    DateTime @default(now())
+  
+  // Relationships
+  participant   MatchParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  question      Question         @relation(fields: [questionId], references: [id])
+  answer        Answer?          @relation(fields: [answerId], references: [id])
+  
+  @@unique([participantId, questionId]) // One answer per user per question
+  //@@map("user_answers")
+}
+
+// ===== ENUMS =====
+enum MatchStatus {
+  WAITING    // Waiting for players
+  ACTIVE     // Match in progress
+  COMPLETED  // Match finished
+  CANCELLED  // Match cancelled
+}

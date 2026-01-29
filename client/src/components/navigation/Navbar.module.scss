@@ -1,0 +1,192 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.navbarContainer {
+  width: 100vw;
+  height: 15vh;
+  position: fixed;
+  top: 0;
+  @include flexRow(md);
+  @include flexCenter;
+  @include paddingX(lg);
+  z-index: $z-index-xhigh;
+
+  @include respond-to(mobile) {
+    height: 10vh;
+    width: 100dvw;
+    padding: 0;
+  }
+
+  .logoContainer {
+    position: absolute;
+    top: 20%;
+    left: spacing(10);
+    height: 55%;
+    aspect-ratio: 1/1;
+    display: flex;
+    @include flexCenter;
+    margin-right: auto;
+
+    @include respond-to(mobile) {
+      display: none;
+    }
+
+    .logoLink {
+      height: 100%;
+      width: 100%;
+      display: flex;
+      @include flexCenter;
+      text-decoration: none;
+      background-color: color($color-background, 400);
+      border-radius: rounded(lg);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: color($color-background, 450);
+        animation: bounce 3s infinite;
+        box-shadow: 1px 1px 6px rgba(255, 255, 255, 0.2);
+      }
+
+      &:active {
+        transform: scale(0.95);
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+      }
+
+      .logoIcon {
+        height: 55%;
+        width: 55%;
+        color: $color-primary;
+      }
+    }
+  }
+
+  .linksContainer {
+    max-height: 60%;
+    height: 60%;
+    width: max-content;
+    background-color: color($color-background, 400);
+    border-radius: rounded(lg);
+    @include paddingX(lg);
+    @include flexRow(md);
+    @include flexCenter;
+
+    @include respond-to(mobile) {
+      height: 100%;
+      max-height: none;
+      @include flexRow(sm);
+      padding: 0;
+      border-radius: 0;
+      width: 100dvw;
+      background-color: color($color-background, 450);
+    }
+
+    .link {
+      margin: 0 spacing(3);
+      font-weight: 600;
+      color: color($color-background, 50);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      @include flexRow(sm);
+      @include flexCenter;
+
+      &.logoutLink {
+        cursor: pointer;
+        @include paddingX(sm);
+        @include paddingY(xs);
+        border-radius: rounded(md);
+        background-color: color($color-primary, 500, 0.5);
+          border: 2px solid color($color-primary, 500, 0);
+      
+        &:hover {
+          color: color($color-background, 50);
+          border: 2px solid color($color-primary);
+        }
+      }
+
+      .logoutIcon {
+        color: inherit;
+      }
+
+      &:hover {
+        color: color($color-primary, 400);
+        transform: scale(1.05);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+
+      &.adminLinkContainer {
+        @include respond-to(mobile) {
+          display: none;
+        }
+
+        --parentScale: 1;
+        --childScale: 1;
+
+        background: linear-gradient(135deg, $color-primary, $color-error);
+        height: auto;
+        width: auto;
+        transform-style: preserve-3d;
+        transform: scale(var(--parentScale));
+        padding: 0;
+        border-radius: rounded(md);
+
+        .adminLink {
+          background-color: color($color-background, 450);
+          @include paddingX(sm);
+          @include paddingY(xs);
+          border-radius: rounded(md);
+          color: inherit;
+          transform: scale(var(--childScale));
+          width: 100%;
+          height: 100%;
+          display: inline-block;
+          transition: all 0.3s ease;
+          height: 100%;
+          width: 100%;
+        }
+
+        &:hover {
+          .adminLink {
+            scale: 0.95;
+          }
+        }
+      }
+    }
+  }
+
+  .notificationContainer {
+    min-height: 55%;
+    width: max-content;
+    background-color: color($color-background, 400);
+    margin-left: auto;
+    border-radius: rounded(lg);
+    display: flex;
+    @include flexCenter;
+    @include paddingX(md);
+    @include paddingY(sm);
+    position: absolute;
+    top: 20%;
+    right: spacing(10);
+
+    @include respond-to(mobile) {
+      display: none;
+    }
+  }
+}
+
+@keyframes bounce {
+  0%, 25%, 100% {
+    transform: scale(1);
+  }
+  5% {
+    transform: scale(1.05);
+  }
+  15% {
+    transform: scale(0.95);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+}

@@ -1,0 +1,61 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.grid{
+  background-color: color($color-background, 450);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s ease;
+  z-index: $z-index-base + 1;
+
+  .gridPointer {
+    width: spacing(lg) * 3;
+    height: spacing(lg) * 3;
+    border-radius: rounded(full);
+    background-color: color($color-primary, 550);
+    position: absolute;
+    transform: translate(-50%, -50%);
+    filter: blur(spacing(md));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .spot {
+      width: 30%;
+      height: 30%;
+      background-color: color($color-primary, 400);
+    }
+  }
+
+  .gridBackground {
+    width: 100%;
+    height: 100%;
+    background-color: color($color-background, 750);
+
+    -webkit-mask-image: 
+      radial-gradient(transparent 1px, black 1px);
+    -webkit-mask-position: 0 0, spacing(sm) spacing(sm);
+    -webkit-mask-size: spacing(sm) spacing(sm);
+    -webkit-mask-repeat: repeat;
+
+    mask-image: 
+      radial-gradient(circle, transparent 1px, black 1px);
+    mask-position: 0 0, spacing(sm) spacing(sm);
+    mask-size: spacing(sm) spacing(sm);
+    mask-repeat: repeat;
+
+    z-index: $z-index-base;
+    pointer-events: none;
+  }
+
+  .content {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: $z-index-low;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

@@ -1,0 +1,479 @@
+@use "sass:math";
+@use "sass:map";
+@use "sass:color";
+@use "sass:meta";
+@use "sass:string";
+@use './colors' as *;
+
+// ================================
+// DESIGN TOKENS & BASE VARIABLES
+//  @ This file was originally generated with AI assistance
+//  @ lots of customization and refinement was done to better
+//  @ suite my specific needs
+//  @ The paradigm is inspired by Tailwind CSS
+// ================================
+
+// Base spacing unit (equivalent to Tailwind's default 0.25rem = 4px)
+$base-spacing: 0.25rem;
+
+// Spacing scale (multipliers of base spacing)
+$spacing-scale: (
+  2xs: 0.5,
+  xs: 1,
+  sm: 2.5,
+  md: 5,
+  lg: 10,
+  xl: 20,
+  2xl: 30,
+  3xl: 40,
+);
+
+// Font sizes
+$font-base-size: 1rem; // 16px
+$font-sizes: (
+  xs: calc($font-base-size * 0.75),
+  sm: calc($font-base-size * 0.875),
+  base: $font-base-size,
+  md: calc($font-base-size * 1),
+  lg: calc($font-base-size * 1.125),
+  xl: calc($font-base-size * 1.25),
+  2xl: calc($font-base-size * 1.5),
+  3xl: calc($font-base-size * 1.875),
+  4xl: calc($font-base-size * 2.25),
+  5xl: calc($font-base-size * 3),
+  6xl: calc($font-base-size * 3.75),
+);
+
+// Border radius
+$border-radius-base: 0.5rem;
+$border-radius: (
+  none: 0,
+  xs: calc($border-radius-base * 0.25),
+  sm: calc($border-radius-base * 0.5),
+  base: $border-radius-base,
+  md: calc($border-radius-base * 0.75),
+  lg: calc($border-radius-base * 1.25),
+  xl: calc($border-radius-base * 2.5),
+  2xl: calc($border-radius-base * 3.5),
+  3xl: calc($border-radius-base * 5),
+  full: 9999px,
+);
+
+// ================================
+// UTILITY FUNCTIONS
+// ================================
+
+// Enhanced color function that works with:
+// 1. Color map keys (e.g., 'primary', 'success')
+// 2. Direct CSS color values (e.g., '#ff0000', 'red', 'hsl(120, 100%, 50%)')
+// 3. Sass variables (e.g., $my-color)
+// 4. CSS custom properties/variables (e.g., 'var(--primary-color)')
+@function color($name, $scale: 500, $alpha: 1) {
+  $base-color: null;
+  $is-css-variable: false;
+  
+  // Check if it's a CSS custom property (starts with 'var(')
+  @if meta.type-of($name) == string and string.index($name, 'var(') == 1 {
+    $is-css-variable: true;
+    $base-color: $name;
+  }
+  // Check if it's a Sass variable (starts with $)
+  @else if meta.type-of($name) == string and string.index($name, '$') == 1 {
+    // For Sass variables, we need to use the variable directly
+    // This assumes the variable exists in scope
+    $base-color: $name;
+  }
+  // Otherwise, assume it's a direct CSS color value
+  @else {
+    $base-color: $name;
+  }
+
+  // Validate scale
+  @if $scale < 0 or $scale > 1000 {
+    @warn "Color scale '#{$scale}' must be between 0 and 1000.";
+    // For CSS variables, we can't apply alpha at compile time
+    @if $is-css-variable {
+      @return $base-color;
+    }
+    @return rgba($base-color, $alpha);
+  }
+  
+  // For CSS variables, we can't perform color operations at compile time
+  // Return the variable as-is or with CSS functions
+  @if $is-css-variable {
+    @if $alpha != 1 {
+      // Use CSS color-mix or rgba if alpha is specified
+      @return rgba(#{$base-color}, #{$alpha});
+    }
+    @return $base-color;
+  }
+  
+  // Apply scaling for non-CSS variables
+  $scaled-color: $base-color;
+  @if $scale == 500 {
+    $scaled-color: $base-color;
+  } @else if $scale < 500 {
+    // Lighten towards white (0 = 100% white, 500 = 0% white)
+    $lighten-amount: math.div(500 - $scale, 500) * 100%;
+    @if meta.type-of($base-color) == color {
+      $scaled-color: color.mix(white, $base-color, $lighten-amount);
+    } @else {
+      // For non-color values, return as-is with a warning
+      @warn "Cannot apply color scaling to '#{$base-color}'. Returning original value.";
+      $scaled-color: $base-color;
+    }
+  } @else {
+    // Darken towards black (500 = 0% black, 1000 = 100% black)
+    $darken-amount: math.div($scale - 500, 500) * 100%;
+    @if meta.type-of($base-color) == color {
+      $scaled-color: color.mix(black, $base-color, $darken-amount);
+    } @else {
+      // For non-color values, return as-is with a warning
+      @warn "Cannot apply color scaling to '#{$base-color}'. Returning original value.";
+      $scaled-color: $base-color;
+    }
+  }
+  
+  // Apply alpha
+  @if meta.type-of($scaled-color) == color {
+    @return rgba($scaled-color, $alpha);
+  } @else {
+    // For non-color values, return as-is
+    @return $scaled-color;
+  }
+}
+
+// Function to get spacing value
+@function spacing($multiplier) {
+  // Check if it's a number (integer or decimal)
+  @if meta.type-of($multiplier) == number {
+    @return $base-spacing * $multiplier;
+  }
+  
+  // If it's not a number, try to look it up in the spacing scale map
+  @if map.has-key($spacing-scale, $multiplier) {
+    $scale: map.get($spacing-scale, $multiplier);
+    @return $base-spacing * $scale;
+  }
+  
+  @warn "Spacing multiplier '#{$multiplier}' must be a number or a valid key from the spacing scale.";
+  @return null;
+}
+
+// Padding and margin functions for direct property use
+@function padding($multiplier) {
+  @return spacing($multiplier);
+}
+
+@function margin($multiplier) {
+  @return spacing($multiplier);
+}
+
+// Shorthand spacing functions for margin/padding
+@function margin-x($multiplier) {
+  @return 0 spacing($multiplier);
+}
+
+@function margin-y($multiplier) {
+  @return spacing($multiplier) 0;
+}
+
+@function padding-x($multiplier) {
+  @return 0 spacing($multiplier);
+}
+
+@function padding-y($multiplier) {
+  @return spacing($multiplier) 0;
+}
+
+// Custom shorthand functions (top, right, bottom, left)
+@function margin-custom($top: 0, $right: 0, $bottom: 0, $left: 0) {
+  @return spacing($top) spacing($right) spacing($bottom) spacing($left);
+}
+
+@function padding-custom($top: 0, $right: 0, $bottom: 0, $left: 0) {
+  @return spacing($top) spacing($right) spacing($bottom) spacing($left);
+}
+
+// Border radius functions for direct property use
+@function rounded($size: base) {
+  @if map.has-key($border-radius, $size) {
+    @return map.get($border-radius, $size);
+  }
+  @warn "Border radius size '#{$size}' not found.";
+  @return null;
+}
+
+@function rounded-top($size) {
+  $radius: map.get($border-radius, $size);
+  @return $radius $radius 0 0;
+}
+
+@function rounded-bottom($size) {
+  $radius: map.get($border-radius, $size);
+  @return 0 0 $radius $radius;
+}
+
+@function rounded-left($size) {
+  $radius: map.get($border-radius, $size);
+  @return $radius 0 0 $radius;
+}
+
+@function rounded-right($size) {
+  $radius: map.get($border-radius, $size);
+  @return 0 $radius $radius 0;
+}
+
+@function rounded-custom($top-left: 0, $top-right: 0, $bottom-right: 0, $bottom-left: 0) {
+  $tl: if($top-left == 0, 0, map.get($border-radius, $top-left));
+  $tr: if($top-right == 0, 0, map.get($border-radius, $top-right));
+  $br: if($bottom-right == 0, 0, map.get($border-radius, $bottom-right));
+  $bl: if($bottom-left == 0, 0, map.get($border-radius, $bottom-left));
+  @return $tl $tr $br $bl;
+}
+
+// ================================
+// MISCELLANEOUS MIXINS
+// ================================
+@mixin rounded($size) {
+  border-radius: rounded($size);
+}
+
+// ================================
+// FONT MIXINS
+// ================================
+
+// Share Tech Mono (simple monospace font)
+@mixin font-share-tech-mono($size: base, $weight: 400) {
+  font-family: "Share Tech Mono", monospace;
+  font-weight: $weight;
+  font-style: normal;
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Bitcount Single (variable font with customization)
+@mixin font-bitcount-single($weight: 400, $size: base, $slant: 0, $cursive: 0.5, $elsh: 0, $elxp: 0) {
+  font-family: "Bitcount Single", system-ui;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" #{$slant},
+    "CRSV" #{$cursive},
+    "ELSH" #{$elsh},
+    "ELXP" #{$elxp};
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Inter (clean sans-serif)
+@mixin font-inter($weight: 400, $size: base, $style: normal) {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: $style;
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Nunito Sans (versatile sans-serif)
+@mixin font-nunito-sans($weight: 400, $size: base, $style: normal, $width: 100, $ytlc: 500) {
+  font-family: "Nunito Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: $style;
+  font-variation-settings:
+    "wdth" #{$width},
+    "YTLC" #{$ytlc};
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Bitcount Grid Double (display font)
+@mixin font-bitcount-grid($weight: 400, $size: base, $slant: 0, $cursive: 0.5, $elsh: 0, $elxp: 0) {
+  font-family: "Bitcount Grid Double", system-ui;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: normal;
+  font-variation-settings:
+    "slnt" #{$slant},
+    "CRSV" #{$cursive},
+    "ELSH" #{$elsh},
+    "ELXP" #{$elxp};
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Playfair Display (elegant serif)
+@mixin font-playfair($weight: 400, $size: base, $style: normal) {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: $style;
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// Noto Serif Display (readable serif)
+@mixin font-noto-serif($weight: 400, $size: base, $style: normal, $width: 100) {
+  font-family: "Noto Serif Display", serif;
+  font-optical-sizing: auto;
+  font-weight: $weight;
+  font-style: $style;
+  font-variation-settings:
+    "wdth" #{$width};
+  @if map.has-key($font-sizes, $size) {
+    font-size: map.get($font-sizes, $size);
+  }
+}
+
+// ================================
+// PADDING & MARGIN UTILITY MIXINS
+// ================================
+
+// Padding mixins
+@mixin padding($multiplier) {
+  padding: spacing($multiplier);
+}
+
+@mixin paddingX($multiplier) {
+  padding-left: spacing($multiplier);
+  padding-right: spacing($multiplier);
+}
+
+@mixin paddingY($multiplier) {
+  padding-top: spacing($multiplier);
+  padding-bottom: spacing($multiplier);
+}
+
+@mixin paddingTop($multiplier) {
+  padding-top: spacing($multiplier);
+}
+
+@mixin paddingRight($multiplier) {
+  padding-right: spacing($multiplier);
+}
+
+@mixin paddingBottom($multiplier) {
+  padding-bottom: spacing($multiplier);
+}
+
+@mixin paddingLeft($multiplier) {
+  padding-left: spacing($multiplier);
+}
+
+// Margin mixins
+@mixin margin($multiplier) {
+  margin: spacing($multiplier);
+}
+
+@mixin marginX($multiplier) {
+  margin-left: spacing($multiplier);
+  margin-right: spacing($multiplier);
+}
+
+@mixin marginY($multiplier) {
+  margin-top: spacing($multiplier);
+  margin-bottom: spacing($multiplier);
+}
+
+@mixin marginTop($multiplier) {
+  margin-top: spacing($multiplier);
+}
+
+@mixin marginRight($multiplier) {
+  margin-right: spacing($multiplier);
+}
+
+@mixin marginBottom($multiplier) {
+  margin-bottom: spacing($multiplier);
+}
+
+@mixin marginLeft($multiplier) {
+  margin-left: spacing($multiplier);
+}
+
+// Auto margin mixins (common Tailwind patterns)
+@mixin marginXAuto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@mixin marginYAuto {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+@mixin marginRightAuto {
+  margin-right: auto;
+}
+
+@mixin marginLeftAuto {
+  margin-left: auto;
+}
+
+@mixin marginAuto {
+  margin: auto;
+}
+
+// ================================
+// FLEX-BOX
+// ================================
+@mixin flexRow($gap: 0) {
+  display: flex;
+  flex-direction: row;
+  gap: spacing($gap);
+}
+
+@mixin flexColumn($gap: 0) {
+  display: flex;
+  flex-direction: column;
+  gap: spacing($gap);
+}
+
+@mixin flexCenter() {
+  justify-content: center;
+  align-items: center;
+}
+
+
+// ================================
+// RESPONSIVE MIXINS
+// ================================
+$breakpoints: (
+  mobile: 480px,
+  tablet: 834px,
+  mobile-landscape: 678px,
+  tablet-landscape: 1024px,
+  desktop: 1440px,
+);
+
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    $size: map.get($breakpoints, $breakpoint);
+    @media (max-width: $size) {
+      @content;
+    }
+  } @else if $breakpoint == 'dark' {
+    @media (prefers-color-scheme: dark) {
+      @content;
+    }
+  } @else if $breakpoint == 'light' {
+    @media (prefers-color-scheme: light) {
+      @content;
+    }
+  } @else if $breakpoint == 'touch' {
+    @media (pointer: coarse) {
+      @content;
+    }
+  } @else {
+    @warn "No value found for breakpoint '#{$breakpoint}'.";
+  }
+}

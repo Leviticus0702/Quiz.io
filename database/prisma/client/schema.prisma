@@ -1,0 +1,45 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int      @id @default(autoincrement())
+  Avatar     String //url to a file stored locally
+  Username   String   @unique
+  Email      String   @unique
+  Password   String //bcrypt is on backend
+  Matches    Match[]
+  //HighScore Int //spec requires this in 1 line
+  DateJoined DateTime @default(now()) //spec requires this in 1 line
+  RememberMe Boolean  @default(false) //gonna ask if they just meant everything storing or actual remmeber me in the rubric
+}
+
+model Match {
+  id        Int        @id @default(autoincrement())
+  Title     String     @unique
+  Scores    Int[]      @default([])
+  Questions Question[]
+  Users     User[]
+  Category  String //spec says we needa filter by category, having its own field is probably better than going through all the questitons to see if they're random or specific
+}
+
+model Question {
+  id           Int     @id @default(autoincrement())
+  Category     String
+  Difficulty   Int //GTA stars, spec requires this in 1 line only
+  QuestionText String
+  Answers      String //currently thinking maybe a csv string and we always make the first one the correct
+  MatchID      Match[] //only exists so that we can have the relationship between match and question
+}

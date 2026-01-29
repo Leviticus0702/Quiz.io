@@ -1,0 +1,104 @@
+@use '../styles/styles' as *;
+@use '../styles/globals' as *;
+
+.loginPage {
+  display: flex;
+  @include flexCenter;
+  width: 100%;
+  height: 100%;
+  transition: all 0.3s ease;
+
+  .formsContainer {
+    background-color: color($color-background, 400);
+    width: 900px;
+    max-width: 90%;
+    min-height: 500px;
+    max-height: 90%;
+    position: relative;
+    border-radius: rounded(2xl);
+    display: flex;
+    flex-direction: row;
+
+    @media (pointer: coarse) {
+      min-width: 200%;
+      max-width: 200%;
+      min-height: 100%;
+      max-height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 0;
+      transition: all 0.5s ease-out 0.5s; // 0.5s delay for formsContainer
+
+      &.left {
+        left: -100%;
+      }
+    }    
+  
+  .slider {
+      position: absolute;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(45deg, #{$color-secondary} 20%, #{$color-primary});
+      left: 50%;
+      top: 0;
+      transition: all 0.5s ease-in-out;
+      border-radius: inherit;
+
+      background-size: 100% 100%;
+      background-position: 0px 0px,0px 0px,0px 0px,0px 0px,0px 0px;
+      background-image: 
+        radial-gradient(49% 81% at 45% 47%, color($color-secondary, 600, 0.6) 0%, #073AFF00 100%),
+        radial-gradient(113% 91% at 17% -2%, color($color-primary, 400) 1%, #FF000000 99%),
+        radial-gradient(142% 91% at 83% 7%, color($color-secondary, 400) 1%, #FF000000 99%),
+        radial-gradient(142% 91% at -6% 74%, color($color-primary, 400) 1%, color($color-secondary, 850, 0.6) 99%),
+        radial-gradient(142% 91% at 111% 84%, color($color-primary, 400) 0%, $color-primary 100%);
+
+      &.left {
+        left: 0;
+      }
+
+      @media (pointer: coarse) {
+        transition: all 0.5s ease-in;
+      }
+    }
+
+    .loginForm,
+    .signupForm {
+      flex: 1;
+      @include flexColumn;
+      @include flexCenter;
+      @include paddingX(8);
+      @include paddingY(15);
+
+      & > h1 {
+        @include font-share-tech-mono(4xl);
+        width: 100%;
+        @include paddingLeft(5);
+        @include paddingBottom(5);
+        color: color($color-background, 50);
+        border-bottom: 2px solid color($color-primary, 400);
+        text-align: left;
+        margin: 0;
+      }
+
+      .link {
+        color: color($color-background, 200);
+        cursor: pointer;
+        @include font-share-tech-mono(sm);
+        align-self: flex-start;
+        @include padding(5);
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: color($color-primary, 400);
+        }
+      }
+
+      .form {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@use "../../../styles/styles" as *;
+@use "../../../styles/globals" as *;
+
+.buttonContainer {
+  display: flex;
+  @include flexCenter;
+  width: 100%;
+  min-height: spacing(10);
+  @include paddingX(md);
+  
+  .button {
+    @include paddingX(md);
+    @include paddingY(sm);
+    width: 100%;
+    background-color: color($color-primary, 450);
+    color: $color-background;
+    border-radius: rounded(lg);
+
+    &:hover {
+      background-color: color($color-primary, 550);
+      color: color($color-background, 50);
+    }
+  }
+}

@@ -1,0 +1,47 @@
+@use '../../../styles/styles' as *;
+@use '../../../styles/globals' as *;
+
+.ratingInputContainer {
+  @include flexColumn;
+  width: 100%;
+
+  .ratingInput {
+    flex: 1;
+    background-color: color($color-background, 450);
+    color: color($color-background, 100);
+    margin: 0;
+    @include paddingX(md);
+    border: 1px solid color($color-background, 450);
+    border-radius: rounded(lg);
+    outline: none;
+    transition: all 0.3s ease;
+    @include font-share-tech-mono(md);
+    min-height: spacing(10);
+
+    // Remove number input arrows
+    -moz-appearance: textfield;
+    
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    &:focus,
+    &.error:focus {
+      border-color: color($color-primary, 400);
+      background-color: color($color-background);
+      outline: none;
+    }
+
+    &.error {
+      border-color: $color-error;
+    }
+
+    // Placeholder styling
+    &::placeholder {
+      color: color($color-background, 200);
+      opacity: 0.7;
+    }
+  }
+}

@@ -1,0 +1,92 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.container {
+  @include padding(md);
+  max-height: 90%;
+  max-width: 75%;
+  position: relative;
+
+  .header {
+    @include flexRow(md);
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    @include paddingX(md);
+
+    h2 {
+      @include font-share-tech-mono(2xl);
+      color: color($color-background, 50);
+      margin: 0;
+
+      &.title {
+        color: color($color-background, 350);
+      }
+
+      &.name {
+        color: color($color-primary, 400);
+        font-weight: bold;
+      }
+    }
+  }
+
+  .difficulty {
+    margin-top: spacing(sm);
+    margin-right: auto;
+  }
+
+  .line {
+    height: 1px;
+    width: 100%;
+    background-color: color($color-background, 300, 0.8);
+    @include marginY(md);
+  }
+
+  .details {
+    @include flexRow;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+
+    .item {
+      @include flexColumn(md);
+      @include flexCenter;
+
+      .value {
+        @include font-share-tech-mono(2xl);
+        color: color($color-background, 50);
+        margin: 0;
+        max-width: spacing(75);
+        white-space: wrap;
+      }
+
+      .label {
+        @include font-share-tech-mono(md);
+        color: color($color-background, 200);
+      }
+    }
+  }
+
+  .playerGrid {
+    @include flexRow;
+    @include flexCenter;
+    flex-wrap: wrap;
+    gap: spacing(md);
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: spacing(2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: color($color-primary, 500);
+      border-radius: rounded(full);
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: color($color-background, 500, 0.2);
+    }
+  }
+}

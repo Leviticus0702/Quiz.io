@@ -1,0 +1,35 @@
+{
+  "name": "quiz.io",
+  "version": "1.0.0",
+  "description": "NOTE: You do not have to use these fieldnames or route names exactly",
+  "repository": {
+    "type": "git",
+    "url": "git@git.cs.sun.ac.za:Computer-Science/rw334/2025/projects/project-2-groups/group-18-rw343-project-2.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently --names \"FRONTEND,BACKEND,DATABASE\" --prefix-colors \"cyan,magenta,green\" \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:database\"",
+    "build": "npm run build:frontend && npm run build:backend",
+    "preview": "concurrently --names \"FRONTEND,BACKEND,DATABASE\" --prefix-colors \"cyan,magenta,green\" \"npm run dev:frontend\" \"npm run dev:backend\" \"npm run dev:database\"",
+    "test": "concurrently --names \"FRONTEND,BACKEND\" --prefix-colors \"cyan,magenta\" \"npm run test:frontend\" \"npm run test:backend\"",
+    "dev:frontend": "cd client && npm run dev",
+    "build:frontend": "cd client && npm run build",
+    "preview:frontend": "cd client && npm run preview",
+    "test:frontend": "cd client && npm run test",
+    "dev:backend": "cd server && npm run dev",
+    "build:backend": "cd server && npm run build",
+    "preview:backend": "cd server && npm run start",
+    "test:backend": "cd server && npm run test",
+    "dev:database": "cd database && npm run dev"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.17.1",
+    "bcrypt": "^6.0.0",
+    "concurrently": "^9.2.1",
+    "express": "^5.1.0",
+    "prisma": "^6.17.1"
+  }
+}

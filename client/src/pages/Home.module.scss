@@ -1,0 +1,157 @@
+@use '../styles/styles' as *;
+@use '../styles/globals' as *;
+
+.dashboardGrid {
+  height: 85vh;
+  width: 100%;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: spacing(md);
+  @include padding(xl);
+  padding-top: 0;
+
+  @include respond-to(mobile) {
+    @include flexColumn(md);
+    height: auto;
+    @include padding(md);
+    padding-top: 15dvh;
+    overflow-y: auto;
+  }
+
+  .profileCard {
+    grid-column: 1 / span 4;
+    grid-row: 1 / span 4;
+    background-color: color($color-background, 400, 0.2);
+    border: 2px solid color($color-background, 100, 0.3);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: color($color-background, 400, 0.3);
+    }
+  }
+
+  .usersContainer {
+    grid-column: 5 / span 4;
+    grid-row: 1 / span 6;
+    @include padding(lg);
+  }
+
+  .matchContainer {
+    grid-column: 9 / span 2;
+    grid-row: 1 / span 4;
+    @include flexColumn;
+    @include padding(lg);
+
+    .header {
+      margin: 0; padding: 0;
+      @include font-share-tech-mono(2xl);
+      text-decoration: underline;
+      color: color($color-background, 50);
+    }
+
+    .buttonContainer {
+      @include flexColumn;
+      margin-top: auto;
+
+      .button {
+        width: 100%;
+        border: none;
+        transition: all 0.3s ease;
+        @include font-share-tech-mono(md);
+
+        &:hover {
+          transform: scale(1.05);
+        }
+
+        &:active {
+          transform: scale(0.95);
+        }
+
+        &:focus {
+          outline: none;
+        }
+      }
+
+      .primary {
+        background-color: color($color-primary);
+        color: color($color-primary, 950);
+        margin-bottom: spacing(sm);
+
+        &:hover {
+          background-color: color($color-primary, 450);
+          color: color($color-primary, 50);
+        }
+      }
+
+      .secondary {
+        background-color: color($color-background, $alpha: 0);
+        color: color($color-background, 50);
+        border: 2px solid color($color-background, 300);
+
+        &:hover {
+          background-color: color($color-background, 300, 1);
+          color: color($color-background, 50);
+        }
+      }
+    }
+  }
+
+  .customLeaderboardContainer {
+    grid-column: 1 / span 4;
+    grid-row: 7 / span 4;
+    @include paddingX(lg);
+    @include paddingY(sm);
+
+    .header {
+      @include padding(sm);
+      @include font-share-tech-mono(md);
+      color: color($color-background, 50);
+      @include flexRow(sm);
+      @include flexCenter;
+      align-self: flex-start;
+
+      .text {
+        @include font-share-tech-mono(lg);
+      }
+    }
+  }
+
+  .leaderboardContainer {
+    grid-column: 5 / span 4;
+    grid-row: 7 / span 4;
+    @include paddingX(lg);
+    @include paddingY(sm);
+  }
+
+  .avatarContainer {
+    grid-column: 9 / span 2;
+    grid-row: 5 / span 6;
+        background-color: color($color-background, 400, 0.1);
+    border: 2px solid color($color-background, 100, 0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: color($color-background, 400, 0.3);
+    }
+  }
+
+  .emptyContainer {
+    grid-column: 1 / span 4;
+    grid-row: 5 / span 2;
+
+    @include respond-to(mobile) {
+      display: none;
+    }
+  }
+
+  .loadingText {
+  @include font-share-tech-mono(md);
+  color: color($color-background, 300);
+  text-align: center;
+  @include padding(md);
+}
+}

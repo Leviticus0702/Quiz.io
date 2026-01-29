@@ -1,0 +1,11 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.dashboardCard {
+  background-color: color($color-background, 450, 0.9);
+  border-radius: rounded(xl);
+  @include flexColumn();
+  @include flexCenter;
+  z-index: $z-index-high;
+  overflow: hidden;
+}

@@ -1,0 +1,65 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.onlineUsersContainer {
+  @include flexColumn(sm);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+
+  .userInfo {
+    @include flexRow(sm);
+    align-items: center;
+    
+    .avatar {
+      width: spacing(6);
+      height: spacing(6);
+    }
+  }
+
+  .username {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 50);
+  }
+
+  .status {
+    @include flexRow(sm);
+    align-items: center;
+
+    &.online {
+      color: color($color-success, 350);
+    }
+
+    &.ingame {
+      color: color($color-primary, 350);
+    }
+
+    &.offline {
+      color: color($color-error, 350);
+    }
+
+    .icon {
+      font-size: spacing(4);
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: spacing(2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color($color-primary, 500);
+    border-radius: rounded(full);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: color($color-background, 500, 0.2);
+  }
+
+  .loading, .emptyState {
+  @include font-share-tech-mono(md);
+  color: color($color-background, 300);
+  text-align: center;
+  @include padding(md);
+}
+}

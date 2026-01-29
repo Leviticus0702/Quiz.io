@@ -1,0 +1,321 @@
+@use "sass:map";
+@use './styles' as *;
+@use './colors' as *;
+
+// =============
+// THEME MAPS
+// =============
+
+$light: (
+  'primary': $primary,
+  'secondary': color($primary, 650),
+  'background': $light,
+  'surface': color($light, 950),
+  // Add any additional colors here
+  'success': $green,
+  'warning': $yellow,
+  'error': $red,
+  'info': $blue
+);
+
+$dark: (
+  'primary': $primary,
+  'secondary': color($primary, 650),
+  'background': $dark, // Assuming you have a dark background color
+  'surface': color($dark, 50),
+  // Add any additional colors here
+  'success': $green,
+  'warning': $yellow,
+  'error': $red,
+  'info': $blue
+);
+
+// =============
+// DEFAULT VALUES
+// =============
+
+$theme-defaults: (
+  'primary': #3b82f6,
+  'secondary': #64748b,
+  'background': #ffffff,
+  'surface': #f8fafc,
+  'success': #10b981,
+  'warning': #f59e0b,
+  'error': #ef4444,
+  'info': #3b82f6
+);
+
+// =============
+// CURRENT THEME VARIABLES
+// =============
+$current-theme: 'light' !default;
+
+// Enhanced theme color function with fallbacks
+@function get-theme-color($color-name, $theme: $current-theme, $fallback: null) {
+  $theme-map: null;
+  
+  // Get the appropriate theme map
+  @if $theme == 'light' {
+    $theme-map: $light;
+  } @else if $theme == 'dark' {
+    $theme-map: $dark;
+  } @else {
+    @warn "Unknown theme '#{$theme}'. Available themes: 'light', 'dark'";
+    @return map.get($theme-defaults, $color-name);
+  }
+  
+  // Try to get color from theme map
+  @if map.has-key($theme-map, $color-name) {
+    @return map.get($theme-map, $color-name);
+  }
+  
+  // If not found, try fallback
+  @if $fallback {
+    @return $fallback;
+  }
+  
+  // If still not found, try defaults
+  @if map.has-key($theme-defaults, $color-name) {
+    @warn "Color '#{$color-name}' not found in '#{$theme}' theme. Using default value.";
+    @return map.get($theme-defaults, $color-name);
+  }
+  
+  // Last resort: warn and return a visible error color
+  @warn "Color '#{$color-name}' not found in theme '#{$theme}', fallback, or defaults.";
+  @return #ff00ff; // Magenta to make missing colors obvious
+}
+
+// Convenience function to get all colors from a theme
+@function get-theme-colors($theme: $current-theme) {
+  @if $theme == 'light' {
+    @return $light;
+  } @else if $theme == 'dark' {
+    @return $dark;
+  }
+  @return $theme-defaults;
+}
+
+// Current theme color variables (these will be used throughout your app)
+$color-primary: get-theme-color('primary') !default;
+$color-secondary: get-theme-color('secondary') !default;
+$color-background: get-theme-color('background') !default;
+$color-surface: get-theme-color('surface') !default;
+// $color-text-primary: get-theme-color('text-primary') !default;
+// $color-text-secondary: get-theme-color('text-secondary') !default;
+$color-success: get-theme-color('success') !default;
+$color-warning: get-theme-color('warning') !default;
+$color-error: get-theme-color('error') !default;
+$color-info: get-theme-color('info') !default;
+
+// =============
+// THEME MIXINS
+// =============
+
+@mixin apply-theme($theme) {
+  $theme-colors: get-theme-colors($theme);
+  
+  // Update all global color variables
+  $color-primary: map.get($theme-colors, 'primary') !global;
+  $color-secondary: map.get($theme-colors, 'secondary') !global;
+  $color-background: map.get($theme-colors, 'background') !global;
+  $color-surface: map.get($theme-colors, 'surface') !global;
+  // $color-text-primary: map.get($theme-colors, 'text-primary') !global;
+  // $color-text-secondary: map.get($theme-colors, 'text-secondary') !global;
+  $color-success: map.get($theme-colors, 'success') !global;
+  $color-warning: map.get($theme-colors, 'warning') !global;
+  $color-error: map.get($theme-colors, 'error') !global;
+  $color-info: map.get($theme-colors, 'info') !global;
+}
+
+// Generate styles for both themes
+@mixin generate-theme-styles($theme) {
+  // Store original theme
+  $original-theme: $current-theme;
+  $current-theme: $theme !global;
+  
+  // Apply theme colors
+  @include apply-theme($theme);
+  
+  // Generate all the styles with current theme colors
+  @content;
+  
+  // Restore original theme
+  $current-theme: $original-theme !global;
+}
+
+// =============
+// BASE STYLES
+// =============
+
+:root {
+  @include font-nunito-sans();
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// =============
+// LIGHT THEME STYLES (Default)
+// =============
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: $color-background;
+  color: $gray;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Links
+a {
+  font-weight: 500;
+  color: $color-primary;
+  text-decoration: inherit;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: color($color-primary, 650);
+  }
+}
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  color: $gray;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+// Buttons
+button {
+  border-radius: 8px;
+  border: 1px solid $color-primary;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: $color-surface;
+  color: $gray;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: $color-primary;
+    background-color: $color-primary;
+    color: white;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+// =============
+// DARK THEME STYLES
+// =============
+
+@media (prefers-color-scheme: dark) {
+  @include generate-theme-styles('dark') {
+    body {
+      background-color: $color-background;
+      color: $gray;
+    }
+
+    a {
+      color: $color-primary;
+      
+      &:hover {
+        color: color($color-primary, 650);
+      }
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: $gray;
+    }
+
+    button {
+      border: 1px solid $color-primary;
+      background-color: $color-surface;
+      color: $gray;
+
+      &:hover {
+        border-color: $color-primary;
+        background-color: $color-primary;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: 2px solid $color-primary;
+      }
+    }
+  }
+}
+
+// Manual theme overrides
+[data-theme="light"] {
+  @include generate-theme-styles('light') {
+    background-color: $color-background;
+    color: $gray;
+
+    a {
+      color: $color-primary;
+      
+      &:hover {
+        color: color($color-primary, 650);
+      }
+    }
+
+    button {
+      border: 1px solid $color-primary;
+      background-color: $color-surface;
+      color: $gray;
+
+      &:hover {
+        border-color: $color-primary;
+        background-color: $color-primary;
+      }
+    }
+  }
+}
+
+[data-theme="dark"] {
+  @include generate-theme-styles('dark') {
+    background-color: $color-background;
+    color: $gray;
+
+    a {
+      color: $color-primary;
+      
+      &:hover {
+        color: color($color-primary, 650);
+      }
+    }
+
+    button {
+      border: 1px solid $color-primary;
+      background-color: $color-surface;
+      color: $gray;
+
+      &:hover {
+        border-color: $color-primary;
+        background-color: $color-primary;
+      }
+    }
+  }
+}
+
+$z-index-base: 1 !default;
+$z-index-low: 100 !default;
+$z-index-medium: 500 !default;
+$z-index-high: 1000 !default;
+$z-index-xhigh: 5000 !default;
+$z-index-modal: 9999 !default;

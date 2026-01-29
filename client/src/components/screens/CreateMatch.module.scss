@@ -1,0 +1,189 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.container {
+  @include paddingX(xl);
+  @include paddingY(md);
+  max-height: 90%;
+  width: 70%;
+  position: relative;
+  overflow: visible;
+
+  h1 {
+    @include font-share-tech-mono(2xl);
+    text-decoration: underline;
+    margin-right: auto;
+    color: color($color-background, 50);
+  }
+
+  .formContainer {
+    @include flexRow;
+    justify-content: space-between;
+    border-radius: rounded(lg);
+    height: 100%;
+    width: 100%;
+    margin-top: spacing(md);
+   
+
+    .form {
+      width: 45%;
+      background-color: color($color-primary, 400, 0.3);
+      @include padding(sm);
+      border-radius: rounded(lg);
+      @include flexColumn(md);
+      @include paddingBottom(lg);
+
+      h1 {
+        margin: 0;
+        margin-right: auto;
+        @include marginTop(sm);
+        color: color($color-background, 50);
+      }
+
+      .dropdown {
+        height: spacing(lg);
+      }
+
+      .error {
+        background-color: color($color-error, 500, 0.4);
+        border-radius: rounded(md);
+        color: color($color-error, 200);
+        @include paddingX(md);
+        @include paddingY(sm);
+        margin-bottom: spacing(md);
+        @include font-share-tech-mono(md);
+      }
+    }
+
+    .formPreview {
+      width: 45%;
+      @include flexColumn;
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .previewContent {
+        border-radius: rounded(lg);
+        background-color: color($color-background);
+        @include padding(md);
+        @include flexColumn(sm);
+        align-items: flex-start;
+
+        .header {
+          @include flexRow;
+          justify-content: space-between;
+          align-items: flexStart;
+          width: 100%;
+
+          .logo{
+            width: spacing(20);
+            height: spacing(20);
+
+            .icon {
+              width: 80%;
+              height: 80%;
+              color: color($color-primary, 400);
+              font-size: spacing(4);
+              margin-right: spacing(1);
+              transition: all 0.5s ease;
+            }
+          }
+
+          .lock {
+            position: relative;
+            width: spacing(10);
+            height: spacing(10);
+
+            .icon {
+              width: 80%;
+              height: 80%;
+              position: absolute;
+              top: 0;
+              right: 0;
+              opacity: 0;
+              color: color($color-background, 50);
+              transition: all 0.5s ease;
+
+              &.active {
+                opacity: 1;
+              }
+            }
+          }
+        }
+
+        .name {
+          @include font-bitcount-single($size: 3xl);
+          color: color($color-background, 50);
+          text-decoration: none;
+          margin: 0;
+          @include marginBottom(md);
+
+          &.placeholder {
+            color: color($color-background, 200);
+            font-style: italic;
+          }
+        }
+
+        .list {
+          @include flexRow(sm);
+          flex-wrap: wrap;
+          @include font-share-tech-mono(md);
+          color: color($color-background, 50);
+
+          &.placeholder {
+            color: color($color-background, 200);
+            font-style: italic;
+          }
+        }
+
+        .line {
+          width: 100%;
+          height: 2px;
+          background-color: color($color-background, 50);
+          @include marginY(sm);
+          border-radius: rounded(full);
+        }
+      }
+    }
+  }
+
+  .buttonContainer {
+    max-height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    @include marginTop(md);
+
+    .createButton {
+      background-color: color($color-primary, 600);
+      color: color($color-background, 50);
+      @include font-share-tech-mono(md);
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: color($color-primary, 700);
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    .cancelButton {
+      background-color: transparent;
+      color: color($color-background, 50);
+      @include font-share-tech-mono(md);
+      border: 2px solid color($color-background, 200);
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: color($color-error, 450);
+      }
+
+      &:focus {
+        outline: none;
+      }
+    }
+  }
+}

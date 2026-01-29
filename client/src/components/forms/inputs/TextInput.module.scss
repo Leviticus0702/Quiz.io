@@ -1,0 +1,44 @@
+@use '../../../styles/styles' as *;
+@use '../../../styles/globals' as *;
+
+.textInputContainer {
+  @include flexColumn;
+  width: 100%;
+
+  .label {
+    @include paddingBottom(sm);
+    @include font-share-tech-mono(sm);
+    color: color($color-background, 200);
+    align-self: flex-start;
+    @include paddingLeft(sm);
+
+    &.error {
+      color: $color-error;
+    }
+  }
+
+  .textInput {
+    flex: 1;
+    background-color: color($color-background, 450);
+    color: color($color-background, 100);
+    margin: 0;
+    @include paddingX(md);
+    border: 1px solid color($color-background, 450);
+    border-radius: rounded(lg);
+    outline: none;
+    transition: all 0.3s ease;
+    @include font-share-tech-mono(md);
+    min-height: spacing(10);
+
+    &:focus,
+    &.error:focus {
+      border-color: color($color-primary, 400);
+      background-color: color($color-background);
+      outline: none;
+    }
+
+    &.error {
+      border-color: $color-error;
+    }
+  }
+}

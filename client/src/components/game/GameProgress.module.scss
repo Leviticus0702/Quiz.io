@@ -1,0 +1,52 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.progressContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 90%;
+
+  .svgContainer {
+    flex: 1;
+    display: flex;
+    @include flexCenter;
+    min-height: 0;
+
+    .circularProgress {
+      height: 100%;
+      max-height: spacing(25);
+      width: 100%;
+      max-width: spacing(25);
+      aspect-ratio: 1 / 1;
+      display: block;
+      margin: auto;
+
+      .backgroundCircle {
+        color: color($color-background, 300);
+      }
+
+      .progressCircle {
+        color: color($color-primary);
+      }
+
+      .textCenter {
+        @include font-share-tech-mono(lg);
+        fill: color($color-background, 50);
+
+        @include respond-to(mobile) {
+          @include font-share-tech-mono(md);
+        }
+      }
+    }
+  }
+
+  .label {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 50);
+
+    @include respond-to(mobile) {
+      @include font-share-tech-mono(sm);
+    }
+  }
+}

@@ -1,0 +1,15 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.modal {
+  background-color: color($color-background, 500, 0.1);
+  backdrop-filter: blur(2px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  @include flexCenter;
+  z-index: $z-index-modal;
+}

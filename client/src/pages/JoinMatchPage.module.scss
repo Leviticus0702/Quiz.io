@@ -1,0 +1,537 @@
+@use '../styles/styles' as *;
+@use '../styles/globals' as *;
+
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: color($color-background, 900, 0.95);
+  @include padding(lg);
+  z-index: $z-index-high;
+
+  @include respond-to(mobile) {
+    width: 100dvw;
+    height: 100dvh;
+    @include padding(sm);
+  }
+}
+
+.backButton {
+  position: fixed;
+  top: spacing(md);
+  left: spacing(md);
+  @include padding(sm);
+  background-color: color($color-background, 400, 0.9);
+  border-radius: rounded(lg);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-index-modal;
+  border: 2px solid color($color-background, 300);
+
+  .icon {
+    color: color($color-primary, 400);
+    width: spacing(8);
+    height: spacing(8);
+  }
+
+  &:hover {
+    background-color: color($color-background, 300, 0.9);
+    transform: scale(1.05);
+    border-color: color($color-primary, 400);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.contentCard {
+  width: 100%;
+  max-width: 1400px;
+  background-color: color($color-background, 400, 0.95);
+  border-radius: rounded(lg);
+  @include padding(lg);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid color($color-background, 300);
+}
+
+.title {
+  color: color($color-primary, 400);
+  margin-bottom: spacing(lg);
+  @include font-share-tech-mono(3xl);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.errorBanner {
+  background-color: color($color-error, 900, 0.2);
+  border: 1px solid color($color-error, 500, 0.5);
+  color: color($color-error, 300);
+  @include padding(md);
+  border-radius: rounded(lg);
+  margin-bottom: spacing(md);
+  text-align: center;
+  @include font-share-tech-mono(md);
+}
+
+// NEW: Controls Section
+.controls {
+  display: flex;
+  gap: spacing(md);
+  margin-bottom: spacing(md);
+  flex-wrap: wrap;
+  align-items: center;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: spacing(sm);
+  }
+}
+
+// Search Bar
+.searchContainer {
+  position: relative;
+  flex: 2;
+  min-width: 250px;
+  display: flex;
+  align-items: center;
+
+  .searchIcon {
+    position: absolute;
+    left: spacing(md);
+    color: color($color-primary, 400);
+    pointer-events: none;
+  }
+
+  .searchInput {
+    width: 100%;
+    @include padding(sm);
+    padding-left: spacing(10);
+    padding-right: spacing(10);
+    background-color: color($color-background, 500);
+    border: 2px solid color($color-background, 300);
+    border-radius: rounded(lg);
+    color: color($color-background, 50);
+    @include font-share-tech-mono(md);
+    transition: all 0.3s ease;
+
+    &:focus {
+      outline: none;
+      border-color: color($color-primary, 400);
+      background-color: color($color-background, 450);
+    }
+
+    &::placeholder {
+      color: color($color-background, 300);
+    }
+  }
+
+  .clearButton {
+    position: absolute;
+    right: spacing(sm);
+    background: none;
+    border: none;
+    color: color($color-background, 300);
+    font-size: spacing(6);
+    cursor: pointer;
+    padding: spacing(xs);
+    line-height: 1;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: color($color-error, 400);
+      transform: scale(1.2);
+    }
+  }
+}
+
+// Filter Dropdown
+.filterContainer {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+
+  .filterIcon {
+    position: absolute;
+    left: spacing(md);
+    color: color($color-primary, 400);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .filterSelect {
+    width: 100%;
+    @include padding(sm);
+    padding-left: spacing(10);
+    background-color: color($color-background, 500);
+    border: 2px solid color($color-background, 300);
+    border-radius: rounded(lg);
+    color: color($color-background, 50);
+    @include font-share-tech-mono(md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right spacing(md) center;
+    background-size: spacing(4);
+
+    &:hover {
+      border-color: color($color-primary, 400);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color($color-primary, 400);
+      background-color: color($color-background, 450);
+    }
+
+    option {
+      background-color: color($color-background, 500);
+      color: color($color-background, 50);
+    }
+  }
+}
+
+// Sort Button
+.sortButton {
+  flex: 0 0 auto;
+  @include padding(sm);
+  @include paddingX(md);
+  background-color: color($color-background, 500);
+  border: 2px solid color($color-background, 300);
+  border-radius: rounded(lg);
+  color: color($color-background, 50);
+  @include font-share-tech-mono(md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+
+  .sortIcon {
+    color: color($color-primary, 400);
+  }
+
+  &:hover {
+    border-color: color($color-primary, 400);
+    background-color: color($color-background, 450);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Results Info
+.resultsInfo {
+  @include font-share-tech-mono(sm);
+  color: color($color-background, 300);
+  margin-bottom: spacing(md);
+  text-align: center;
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  @include padding(lg);
+  color: color($color-background, 200);
+  text-align: center;
+
+  .loadingText {
+    @include font-share-tech-mono(lg);
+    margin-bottom: spacing(md);
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  @include padding(lg);
+  color: color($color-background, 400);
+  text-align: center;
+
+  .emptyIcon {
+    font-size: spacing(10);
+    margin-bottom: spacing(md);
+  }
+
+  .emptyTitle {
+    color: color($color-background, 300);
+    @include font-share-tech-mono(lg);
+    margin-bottom: spacing(sm);
+  }
+
+  .emptyDescription {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 400);
+    margin-bottom: spacing(lg);
+  }
+
+  .emptyButton {
+    margin-top: spacing(lg);
+    @include padding(md);
+    @include paddingX(lg);
+    background-color: color($color-primary, 500);
+    color: color($color-background, 950);
+    border: none;
+    border-radius: rounded(lg);
+    @include font-share-tech-mono(md);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: color($color-primary, 400);
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+}
+
+.matchesGrid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: spacing(lg);
+  @include padding(sm);
+
+  // Custom scrollbar
+  &::-webkit-scrollbar {
+    width: spacing(2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color($color-primary, 500);
+    border-radius: rounded(full);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: color($color-background, 300, 0.2);
+  }
+}
+
+.matchCard {
+  position: relative;
+  background-color: color($color-background, 500, 0.5);
+  border-radius: rounded(lg);
+  @include padding(md);
+  border: 2px solid color($color-background, 300, 0.3);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: color($color-primary, 400);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px color($color-primary, 400, 0.3);
+    background-color: color($color-background, 500, 0.7);
+  }
+
+  &:active {
+    transform: translateY(-2px);
+  }
+}
+
+.matchBadge {
+  position: absolute;
+  top: spacing(sm);
+  right: spacing(sm);
+  display: flex;
+  align-items: center;
+  gap: spacing(xs);
+  padding: spacing(xs) spacing(sm);
+  border-radius: rounded(md);
+  @include font-share-tech-mono(xs);
+  font-weight: bold;
+  text-transform: uppercase;
+  z-index: 1;
+
+  .badgeIcon {
+    font-size: spacing(3);
+  }
+
+  &.public {
+    background-color: color($color-success, 900, 0.3);
+    color: color($color-success, 400);
+    border: 1px solid color($color-success, 500, 0.5);
+  }
+
+  &.private {
+    background-color: color($color-warning, 900, 0.3);
+    color: color($color-warning, 400);
+    border: 1px solid color($color-warning, 500, 0.5);
+  }
+}
+
+.matchTitle {
+  color: color($color-primary, 400);
+  margin-bottom: spacing(sm);
+  @include font-share-tech-mono(lg);
+  font-weight: bold;
+  margin-top: spacing(md);
+}
+
+.matchCreator {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  margin-bottom: spacing(sm);
+  color: color($color-background, 200);
+  @include font-share-tech-mono(sm);
+
+  .crownIcon {
+    color: color($color-warning, 500);
+  }
+}
+
+.matchCategory {
+  background-color: color($color-primary, 900, 0.2);
+  @include padding(sm);
+  border-radius: rounded(md);
+  margin-bottom: spacing(sm);
+  color: color($color-primary, 400);
+  @include font-share-tech-mono(sm);
+  text-align: center;
+  border: 1px solid color($color-primary, 500, 0.3);
+}
+
+.matchPlayers {
+  @include flexRow(sm);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: spacing(md);
+  color: color($color-background, 100);
+  @include font-share-tech-mono(md);
+
+  .playersIcon {
+    color: color($color-primary, 400);
+  }
+}
+
+.participantsList {
+  @include flexRow(sm);
+  flex-wrap: wrap;
+  margin-bottom: spacing(md);
+}
+
+.participantChip {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  background-color: color($color-background, 600, 0.5);
+  @include paddingY(xs);
+  @include paddingX(sm);
+  border-radius: rounded(md);
+  @include font-share-tech-mono(xs);
+  color: color($color-background, 100);
+  transition: all 0.2s ease;
+
+  &.isCurrentUser {
+    color: color($color-primary, 400);
+    background-color: color($color-primary, 900, 0.3);
+    border: 1px solid color($color-primary, 500, 0.5);
+  }
+
+  .avatar {
+    width: spacing(6);
+    height: spacing(6);
+    border-radius: rounded(full);
+    background-color: color($color-background, 300);
+  }
+
+  .youBadge {
+    color: color($color-primary, 400);
+    font-weight: bold;
+  }
+}
+
+.moreParticipants {
+  background-color: color($color-background, 600, 0.5);
+  @include paddingY(xs);
+  @include paddingX(sm);
+  border-radius: rounded(md);
+  @include font-share-tech-mono(xs);
+  color: color($color-background, 400);
+}
+
+.joinButton {
+  margin-top: auto;
+  @include padding(md);
+  background-color: color($color-primary, 500);
+  color: color($color-background, 50);
+  border: none;
+  border-radius: rounded(lg);
+  @include font-share-tech-mono(md);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  &:hover {
+    background-color: color($color-primary, 400);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px color($color-primary, 400, 0.4);
+  }
+
+  &:active {
+    transform: scale(1);
+  }
+
+  @include respond-to(mobile) {
+    @include paddingY(sm);
+    @include paddingX(md);
+    border-radius: rounded(md);
+    font-size: spacing(3);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .matchesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contentCard {
+    @include padding(md);
+  }
+
+  .title {
+    @include font-share-tech-mono(lg);
+  }
+
+  .controls {
+    .searchContainer,
+    .filterContainer,
+    .sortButton {
+      width: 100%;
+      min-width: 100%;
+    }
+  }
+}

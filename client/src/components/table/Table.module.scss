@@ -1,0 +1,166 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.tableContainer {
+  --table-border-radius: #{rounded(md)};
+  --table-header-bg-color: #{color($color-primary, 800)};
+  --table-row-bg-color: #{color($color-background, 300, 0.3)};
+  --table-row-border-color: #{color($color-background, 300, 0.8)};
+  
+  max-height: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+
+  .table {
+    border-collapse: collapse;
+
+    .th, .td {
+      @include paddingX(md);
+      @include paddingY(sm);
+    }
+
+    .thead {
+      border-bottom: #{spacing(sm)} solid transparent;
+
+      .tr {
+        width: 100%;
+
+        .th {
+          background: var(--table-header-bg-color);
+          @include font-share-tech-mono(md);
+          @include paddingY(md);
+          white-space: nowrap;
+          width: auto;
+
+          position: sticky;
+          top: 0;
+        }
+        .th:first-child {
+          border-top-left-radius: var(--table-border-radius);
+          border-bottom-left-radius: var(--table-border-radius);
+
+          &::after {
+            content: "";
+            position: absolute;
+            height: 50%;
+            width: 2px;
+            top: 25%;
+            right: 0;
+            background-color: var(--table-row-border-color);
+            border-radius: rounded(full);
+          }
+        }
+        .th:last-child {
+          border-top-right-radius: var(--table-border-radius);
+          border-bottom-right-radius: var(--table-border-radius);
+        }
+      }
+    }
+
+    .tbody {
+      .tr {
+        width: 100%;
+
+        .td:first-child {
+          border-top-left-radius: var(--table-border-radius);
+          border-bottom-left-radius: var(--table-border-radius);
+        }
+        .td:last-child {
+          border-top-right-radius: var(--table-border-radius);
+          border-bottom-right-radius: var(--table-border-radius);
+        }
+        .td {
+          @include font-share-tech-mono(md);
+          @include respond-to(mobile) {
+            @include font-share-tech-mono(sm);
+          }
+          
+          .tdBody {
+            @include flexRow(sm);
+            @include flexCenter;
+            flex-wrap: wrap;
+          }
+
+          .editButton {
+            background-color: var(--table-header-bg-color);
+            height: spacing(lg);
+            width: spacing(lg);
+            padding: 0; margin: 0;
+            display: flex;
+            @include flexCenter;
+
+            .icon {
+              height: 40%;
+              width: 40%;
+              color: color($color-background, 50);
+            }
+
+            &:hover {
+              background-color: color($color-primary, 600);
+            }
+          }
+
+          .saveButton {
+            background-color: color($color-success, 900);
+            border-color: color($color-success, 600);
+            height: spacing(lg);
+            width: spacing(lg);
+            padding: 0; margin: 0;
+            display: flex;
+            @include flexCenter;
+
+            .icon {
+              height: 40%;
+              width: 40%;
+              color: color($color-background, 50);
+            }
+
+            &:hover {
+              background-color: color($color-success, 600);
+            }
+          }
+
+          .deleteButton, .cancelButton {
+            background-color: color($color-background, 800);
+            border-color: color($color-error, 600);
+            height: spacing(lg);
+            width: spacing(lg);
+            padding: 0; margin: 0;
+            display: flex;
+            @include flexCenter;
+
+            .icon {
+              height: 40%;
+              width: 40%;
+              color: color($color-background, 50);
+            }
+
+            &:hover {
+              background-color: color($color-error, 800);
+            }
+          }
+        }
+
+        &:not(:last-child) .td {
+          // background-color: var(--table-row-bg-color);
+          border-bottom: 2px solid var(--table-row-border-color);
+        }
+      }
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: spacing(2);
+    height: spacing(2);
+    background-color: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--table-header-bg-color);
+    border-radius: rounded(full);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: color($color-background, 800, 0.5);
+  }
+}

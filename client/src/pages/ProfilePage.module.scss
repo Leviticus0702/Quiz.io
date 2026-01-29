@@ -1,0 +1,228 @@
+@use '../styles/globals' as *;
+@use '../styles/styles' as *;
+
+.container {
+  display: flex;
+  @include flexCenter;
+  width: 100%;
+  height: 85vh;
+  margin-top: auto;
+  z-index: $z-index-low;
+
+  .contentContainer {
+    width: 90%;
+    height: 90%;
+    background-color: color($color-background, 400);
+    border-radius: rounded(lg);
+    @include flexColumn(lg);
+    @include paddingY(lg);
+    align-items: center;
+    justify-content: flex-start;
+
+    @include respond-to(mobile) {
+      height: 100%;
+      max-height: 90vh; // Add max-height constraint
+      overflow-y: auto;
+      @include padding(xs);
+      @include flexColumn(md);
+    }
+
+    .profileContainer {
+      @include flexRow;
+      width: 80%;
+      flex: 0 0 auto;
+
+      @include respond-to(mobile) {
+        @include flexColumn(sm);
+        align-items: center;
+      }
+
+      .avatarContainer {
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        position: relative;
+        @include marginRight(lg);
+
+        @include respond-to(mobile) {
+          height: spacing(30);
+          width: spacing(30);
+          margin: 0;
+        }
+
+        .shadow {
+          width: 50%;
+          height: 15%;
+          border-radius: 100%;
+          background-color: color($color-background, 300);
+          position: absolute;
+          left: 53%;
+          bottom: spacing(2);
+          transform: translateX(-50%);
+        }
+
+        .avatar {
+          height: spacing(16);
+          width: spacing(16);
+          object-fit: contain;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 1;
+        }
+
+        .clothes {
+          height: spacing(10);
+          width: spacing(10);
+          object-fit: contain;
+          position: absolute;
+          bottom: spacing(4);
+          top: 45%;
+          left: 55%;
+          transform: translateX(-50%);
+          z-index: 2;
+          pointer-events: none;
+        }
+
+
+        .arrow {
+          position: absolute;
+          background-color: color($color-primary, 500, 0);
+          @include padding(xs);
+          border-radius: rounded(full);
+          display: flex;
+          @include flexCenter;
+
+          .icon {
+            width: spacing(5);
+            height: spacing(5);
+            color: color($color-primary, 400);
+          }
+
+          &:hover {
+            background-color: color($color-primary, 500, 0.5);
+
+            .icon {
+              color: color($color-primary, 200);
+            }
+          }
+        }
+
+        .arrowTopLeft {
+          top: 15%;
+          left: -15%;
+
+          .icon {
+            transform: rotate(180deg);
+          }
+        }
+
+        .arrowBottomLeft {
+          bottom: 15%;
+          left: -15%;
+          
+          .icon {
+            transform: rotate(180deg);
+          }
+        }
+                
+        .arrowTopRight {
+          top: 15%;
+          right: -15%;
+        }
+
+        .arrowBottomRight {
+          bottom: 15%;
+          right: -15%;
+        }
+      }
+
+      .infoContainer {
+        @include flexColumn(sm);
+        align-items: start;
+        justify-content: center;
+        @include paddingLeft(md);
+
+        @include respond-to(mobile) {
+          align-items: center;
+          padding-left: 0;
+        }
+
+        .username {
+          padding: 0; margin: 0;
+          @include font-share-tech-mono(3xl);
+          color: color($color-background, 50);
+        }
+
+        .email {
+          padding: 0; margin: 0;
+          @include font-share-tech-mono(lg);
+          color: color($color-background, 150);
+        }
+      }
+      .buttonsContainer {
+        margin-left: auto;
+        @include flexColumn(sm);
+        @include flexCenter;
+
+        @include respond-to(mobile) {
+          width: 100%;
+          @include flexRow;
+          justify-content: space-between;
+          @include paddingTop(sm);
+        }
+
+        .editButton {
+          width: 100%;
+          background-color: color($color-primary, 300);
+          border: none;
+          color: color($color-primary, 800);
+          transition: all 0.3s ease;
+          white-space: nowrap;
+          @include paddingX(sm);
+
+          @include respond-to(mobile) {
+            width: min-content;
+          }
+
+          &:hover {
+            background-color: color($color-primary, 450);
+            color: color($color-background, 50);
+          }
+        }
+
+        .deleteButton {
+          width: 100%;
+          background-color: color($color-error, 300);
+          border: none;
+          color: color($color-error, 800);
+          transition: all 0.3s ease;
+          white-space: nowrap;
+
+          @include respond-to(mobile) {
+            width: min-content;
+          }
+
+          &:hover {
+            background-color: color($color-error, 450);
+            color: color($color-background, 50);
+          }
+        }
+      }
+    }
+
+    .line {
+      width: 80%;
+      border-top: 1px solid color($color-background, 300);
+    }
+
+    .matchHistoryContainer {
+      width: 100%;
+      flex: 1 1 auto;
+      overflow: hidden;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}

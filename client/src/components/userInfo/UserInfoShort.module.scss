@@ -1,0 +1,68 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.userInfoShortContainer {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  @include flexColumn();
+  justify-content: center;
+  @include paddingX(lg);
+  
+  .userDetails {
+    @include flexRow();
+    justify-content: space-between;
+    align-items: center;
+    @include paddingX(md);
+
+    .username {
+      @include font-share-tech-mono(4xl);
+      color: color($color-background, 50);
+      text-align: left;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    .joinedDate {
+      @include font-share-tech-mono(md);
+      color: color($color-background, 50, 0.8);
+      text-align: right;
+      white-space: nowrap;
+      margin: 0;
+
+      @include respond-to(mobile) {
+        white-space: wrap;
+      }
+    }
+  }
+
+  .userEmail {
+    @include font-share-tech-mono(lg);
+    color: color($color-background, 100);
+    text-align: left;
+    white-space: nowrap;
+    @include paddingLeft(lg);
+    @include paddingY(sm);
+    margin: 0;
+  }
+
+  .line {
+    height: 2px;
+    width: 100%;
+    background-color: color($color-background, 150, 0.5);
+    @include marginY(md);
+    border-radius: rounded(full);
+  }
+
+  .loading, .error {
+  @include font-share-tech-mono(md);
+  color: color($color-background, 300);
+  text-align: center;
+  @include padding(md);
+}
+
+.error {
+  color: color($color-error, 400);
+}
+
+}

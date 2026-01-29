@@ -1,0 +1,119 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.notificationContainer {
+  @include flexColumn(sm);
+
+  .header {
+    margin-left: auto;
+    @include flexRow(sm);
+
+    .preview {
+      width: 0;
+      min-width: 0;
+      max-width: 0;
+      // height: 0;
+      overflow: hidden;
+      transition: all 0.5s ease;
+
+      &.show {
+        width: auto;
+        min-width: none;
+        max-width: 200px;
+        height: auto;
+        @include paddingX(md);
+        @include paddingY(sm);
+        @include font-share-tech-mono(md);
+        color: color($color-background, 100);
+        text-align: left;
+        background-color: color($color-background, 450);
+        border-radius: rounded(md);
+      }
+    }
+
+    .notificationCount {
+      height: spacing(8);
+      aspect-ratio: 1/1;
+      @include font-share-tech-mono(md);
+      background-color: color($color-error, 300);
+      border-radius: rounded(full);
+      color: color($color-error, 800);
+      display: flex;
+      @include flexCenter;
+    }
+
+    .bellIcon {
+      font-size: spacing(8);
+      color: color($color-background, 100);
+      cursor: pointer;
+      color: color($color-background, 200);
+
+      &.hasNotifications {
+        color: color($color-primary, 300);
+        animation: pulse 2s infinite;
+      }
+    }
+  }
+
+  .notificationList {
+    height: 0;
+    min-height: 0;
+    max-height: 0;
+    overflow: hidden;
+    width: 0;
+    transition: all 1s ease;
+    @include flexColumn(sm);
+    background-color: color($color-background, 400);
+
+    &.show {
+      height: auto;
+      min-height: auto;
+      max-height: 500px;
+      overflow-y: auto;
+      width: 300px;
+    }
+
+    &::-webkit-scrollbar {
+      width: spacing(2);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: color($color-primary, 300);
+      border-radius: rounded(full);
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: color($color-background, 450);
+      border-radius: rounded(full);
+    }
+
+    .notificationItem {
+      background-color: color($color-background, 450);
+      @include paddingX(md);
+      @include paddingY(sm);
+      border-radius: rounded(md);
+      margin-right: spacing(2);
+      @include flexRow(sm);
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      color: color($color-background, 50);
+      @include font-share-tech-mono(md);
+
+      .readIcon {
+        color: color($color-primary, 300);
+        cursor: pointer;
+        @include padding(xs);
+        height: spacing(6);
+        width: spacing(6);
+        border-radius: rounded(sm);
+        transition: all 0.3s ease;
+
+        &:hover {
+          color: color($color-primary, 250);
+          background-color: color($color-background, 400);
+        }
+      }
+    }
+  }
+}

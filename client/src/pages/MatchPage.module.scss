@@ -1,0 +1,227 @@
+@use '../styles/globals' as *;
+@use '../styles/styles' as *;
+
+.matchPageContainer {
+  width: 80%;
+  height: 80%;
+  @include flexColumn(lg);
+  z-index: $z-index-high;
+
+  @include respond-to(mobile) {
+    width: 100%;
+    height: 100%;
+    max-width: 100dvw;
+    max-height: 100dvh;
+    @include flexColumn();
+  }
+
+  .matchHeader {
+    flex: 2;
+    min-height: 0; min-width: 0;
+    background-color: color($color-background, 400);
+    @include flexRow(lg);
+    @include flexCenter;
+    @include paddingX(md);
+    border-radius: rounded(xl);
+
+    @include respond-to(mobile) {
+      flex: 2;
+      background-color: color($color-background, 400, 0.9);
+      border-radius: 0;
+      @include paddingX(sm);
+      @include flexRow(sm);
+    }
+
+    .userScore {
+      @include marginRightAuto;
+    }
+
+    .gameTitle {
+      @include marginRightAuto;
+      @include font-share-tech-mono(5xl);
+      color: color($color-background, 50);
+
+      @include respond-to(mobile) {
+        @include font-share-tech-mono(2xl);
+      }
+    }
+  }
+
+  .matchBodyContainer {
+    flex: 9;
+    min-height: 0; min-width: 0;
+    @include flexRow(lg);
+
+    @include respond-to(mobile) {
+      flex: 8;
+      @include flexColumn(sm);
+      background-color: color($color-background, 400, 0.9);
+      border-radius: 0;
+      @include paddingY(sm);
+    }
+
+    .questionContainer {
+      flex: 7;
+      background-color: color($color-background, 400);
+      border-radius: rounded(xl);
+      position: relative;
+      overflow: hidden;
+      @include flexColumn;
+
+      @include respond-to(mobile) {
+        flex: 5;
+        border-radius: 0;
+      }
+
+      .questionHeader {
+        display: flex;
+        @include flexCenter;
+
+        @include respond-to(mobile) {
+          @include flexColumn(xs);
+          align-items: start;
+          @include paddingX(md);
+        }
+
+        .question {
+          @include font-share-tech-mono(3xl);
+          color: color($color-background, 50);
+          @include paddingY(sm);
+
+          @include respond-to(mobile) {
+            @include font-share-tech-mono(lg);
+            margin: 0; padding: spacing(sm) 0;
+          }
+        }
+      }
+
+      .questionBody {
+        flex: 1 1 auto;
+        @include padding(md);
+      }
+    }
+
+    .leaderboardContainer {
+      flex: 3;
+      min-height: 0; min-width: 0;
+      background-color: color($color-background, 400);
+      @include padding(sm);
+      border-radius: rounded(xl);
+    }
+  }
+}
+
+.connectionIndicator {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: color($color-error, 600);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+
+  &.connected {
+    background: color($color-success, 600);
+  }
+}
+
+.loadingScreen {
+  display: flex;
+  @include flexCenter;
+  width: 100vw;
+  height: 100vh;
+  background: color($color-background, 800, 0.4);
+  z-index: $z-index-high;
+
+  .loadingContent {
+    @include flexColumn(lg);
+    align-items: center;
+    text-align: center;
+    color: color($color-background, 50);
+    @include font-share-tech-mono(3xl);
+    @include flexColumn(md);
+
+    h2 {
+      color: inherit;
+      padding: 0; margin: 0;
+    }
+
+    p {
+      padding: 0; margin: 0;
+    }
+
+    .spinner {
+      height: spacing(md);
+    }
+  }
+}
+
+.questionInfo {
+  @include flexRow(md);
+  align-items: center;
+  margin-top: spacing(sm);
+
+  @include respond-to(mobile) {
+    @include flexColumn(xs);
+    @include paddingX(sm);
+    margin: 0;
+    align-items: start;
+  }
+
+  .questionNumber {
+    @include font-share-tech-mono(sm);
+    color: color($color-background, 200);
+  }
+
+  .difficulty {
+    color: color($color-warning, 500);
+    font-size: spacing(md);
+  }
+}
+
+.finalScores {
+  @include flexColumn(md);
+  align-items: center;
+}
+
+
+.endScreen {
+  display: flex;
+  @include flexCenter;
+  width: 100vw;
+  height: 100vh;
+  background: color($color-background, 800, 0.4);
+  z-index: $z-index-high;
+
+  .endContent {
+    @include flexColumn(md);
+    align-items: center;
+    text-align: center;
+    color: color($color-background, 50);
+    @include font-share-tech-mono(md);
+    @include flexColumn(md);
+
+    h1 {
+      color: inherit;
+      padding: 0; margin: 0;
+      @include font-share-tech-mono(4xl);
+      color: color($color-background, 50);
+      font-weight: bold;
+    }
+
+    p {
+      padding: 0; margin: 0;
+    }
+
+    .spinner {
+      height: spacing(md);
+    }
+  }
+}

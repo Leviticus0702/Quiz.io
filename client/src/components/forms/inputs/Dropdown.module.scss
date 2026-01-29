@@ -1,0 +1,117 @@
+@use '../../../styles/styles' as *;
+@use '../../../styles/globals' as *;
+
+.dropdownContainer {
+  @include flexRow();
+  position: relative;
+
+  .button {
+    max-height: 100%;
+    width: max-content;
+    flex: 1 1 auto;
+    
+    border: 2px solid color($color-primary, 600);
+    background-color: color($color-primary, 600);
+    border-radius: rounded(md) 0 0 rounded(md);
+    color: color($color-background);
+    @include font-share-tech-mono(md);
+    font-size: inherit;
+    text-align: left;
+    padding: 0;
+    @include padding(xs);
+    @include paddingLeft(sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.3s ease;
+
+    &.open {
+      background-color: color($color-background, 450);
+      border-color: color($color-primary, 600);
+      color: color($color-background, 50);
+    }
+
+    &.selected {
+      color: color($color-background, 50);
+    }
+
+    &:hover {
+      background-color: color($color-primary, 500);
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  .iconContainer {
+    flex: 0 0 auto;
+    min-height: 100%;
+    aspect-ratio: 1/1;
+    background-color: color($color-primary, 600);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 0 rounded(md) rounded(md) 0;
+    transition: all 0.3s ease;
+
+    .icon {
+      transition: all 0.3s ease;
+      height: 80%;
+      width: 80%;
+      min-height: spacing(md);
+      color: color($color-background);
+
+      &.open {
+        transform: rotate(180deg);
+        color: color($color-background, 50);
+      }
+    }
+  }
+
+  .dropdownMenu {
+    position: absolute;
+    top: calc(100% + spacing(sm));
+    left: spacing(sm); right: 0;
+    background: color($color-background);
+    overflow: hidden;
+    max-height: 0;
+    width: max-content;
+    transition: all 0.5s ease;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    border-radius: rounded(md);
+    padding: 0; 
+
+    &.open {
+      max-height: calc(10 * 100%);
+      opacity: 1;
+      @include padding(xs);
+      z-index: $z-index-high;
+    }
+
+    .item {
+      outline: none;
+      border: none;
+      @include font-share-tech-mono(sm);
+      cursor: pointer;
+      @include paddingX(sm);
+      @include paddingY(xs);
+      color: color($color-background, 50);
+      border-radius: rounded(sm);
+      display: block;;
+
+      &:hover {
+        background-color: color($color-background, 450);
+      }
+
+      &:active {
+        background-color: color($color-background, 500);
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.title {
+  color: color($color-background, 50);
+  text-decoration: underline;
+  margin: 0;
+  @include paddingBottom(md);
+}
+
+.leaderboardContainer {
+  overflow-y: auto;
+  width: 100%;
+
+  .error {
+    background-color: color($color-error, 500, 0.2);
+    border-radius: rounded(md);
+    color: color($color-error, 300);
+    @include paddingX(md);
+    @include paddingY(sm);
+  }
+
+  .leaderboardEntry {
+    @include flexRow(md);
+    @include flexCenter;
+    @include paddingX(md);
+    @include paddingY(sm);
+    width: 100%;
+    color: color($color-background, 50);
+    border-radius: rounded(md);
+
+    &:nth-child(odd) {
+      background-color: color($color-background, 500, 0.5);
+    }
+
+    &:nth-child(even) {
+      background-color: color($color-background, 500, 0);
+    }
+
+    .rank {
+
+      .rankIcon {
+        width: spacing(5);
+        height: spacing(5);
+      }
+    }
+
+    .avatarContainer {
+      @include marginRight(sm);
+      
+      .avatar {
+        width: spacing(8);
+        height: spacing(8);
+      }
+    }
+
+    .username {
+      @include marginRightAuto;
+    }
+
+    .score {
+
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: spacing(2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color($color-primary, 500);
+    border-radius: rounded(full);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: color($color-background, 500, 0.2);
+  }
+}

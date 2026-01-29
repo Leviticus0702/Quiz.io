@@ -1,0 +1,15 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+@use '../../styles/colors' as *;
+
+.gold {
+  color: $color-gold;
+}
+
+.silver {
+  color: $color-silver;
+}
+
+.bronze {
+  color: $color-bronze;
+}

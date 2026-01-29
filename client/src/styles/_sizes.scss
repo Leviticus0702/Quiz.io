@@ -1,0 +1,82 @@
+@use "sass:math";
+
+// Base spacing unit (equivalent to Tailwind's default 0.25rem = 4px)
+$base-spacing: 0.25rem;
+
+// // Color palette
+// $colors: (
+//   // Primary colors
+//   primary: #FC994F,
+//   secondary: #64748b,
+//   accent: #f59e0b,
+  
+//   // Semantic colors
+//   success: #91C84C,
+//   warning: #FC994F,
+//   error: #CA3130,
+//   info: #3b82f6,
+  
+//   // Project Specific
+//   pendingPayment: #fbbf24,
+//   paid: #9b34d3,
+//   shipped: #3b82f6,
+//   delivered: #10b981,
+
+//   // Neutrals
+//   white: #FFFFFF,
+//   black: #141414,
+//   gray: #838383,
+// );
+
+// Spacing scale (multipliers of base spacing)
+$spacing-scale: (
+  0: 0,
+  1: 1,
+  2: 2,
+  3: 3,
+  4: 4,
+  5: 5,
+  6: 6,
+  8: 8,
+  10: 10,
+  12: 12,
+  16: 16,
+  20: 20,
+  24: 24,
+  32: 32,
+  40: 40,
+  48: 48,
+  56: 56,
+  64: 64,
+);
+
+// Font sizes
+$font-base-size: 1rem; // 16px
+$font-sizes: (
+  xs: math.mul($font-base-size, 0.75),
+  sm: math.mul($font-base-size, 0.875),
+  base: $font-base-size,
+  md: math.mul($font-base-size, 1.25),
+  lg: math.mul($font-base-size, 1.5),
+  xl: math.mul($font-base-size, 2),
+  2xl: math.mul($font-base-size, 2.5),
+  3xl: math.mul($font-base-size, 3),
+  4xl: math.mul($font-base-size, 4),
+  5xl: math.mul($font-base-size, 4.5),
+  6xl: math.mul($font-base-size, 5),
+);
+
+// Border radius
+$border-radius-base: 0.25rem;
+$border-radius: (
+  none: 0,
+  xs: math.mul($border-radius-base, 0.25),
+  sm: math.mul($border-radius-base, 0.5),
+  base: $border-radius-base,
+  md: math.mul($border-radius-base, 1),
+  lg: math.mul($border-radius-base, 1.5),
+  xl: math.mul($border-radius-base, 3),
+  2xl: math.mul($border-radius-base, 4),
+  3xl: math.mul($border-radius-base, 6),
+  full: 9999px,
+);

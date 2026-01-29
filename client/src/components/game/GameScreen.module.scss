@@ -1,0 +1,265 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.loadingScreen,
+.endScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  @include flexCenter;
+  background-color: color($color-background, 900, 0.95);
+  z-index: $z-index-high;
+
+  .loadingContent,
+  .endContent {
+    @include flexColumn(lg);
+    @include flexCenter;
+    @include padding(xl);
+    text-align: center;
+
+    h1, h2 {
+      @include font-share-tech-mono(4xl);
+      color: color($color-background, 50);
+      margin: 0;
+    }
+
+    p {
+      @include font-share-tech-mono(lg);
+      color: color($color-background, 200);
+    }
+
+    .spinner {
+      width: spacing(15);
+      height: spacing(15);
+      border: 4px solid color($color-background, 300);
+      border-top-color: color($color-primary, 400);
+      border-radius: rounded(full);
+      animation: spin 1s linear infinite;
+    }
+
+    .finalScores {
+      @include marginY(lg);
+      width: 100%;
+      max-width: 500px;
+    }
+  }
+}
+
+.gameScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: color($color-background, 900);
+  z-index: $z-index-high;
+
+  .connectionIndicator {
+    position: fixed;
+    top: spacing(sm);
+    right: spacing(sm);
+    @include font-share-tech-mono(lg);
+    color: color($color-error, 400);
+    z-index: $z-index-modal;
+
+    &.connected {
+      color: color($color-success, 400);
+    }
+  }
+
+  .topBar {
+    position: relative;
+    width: 100%;
+    height: spacing(15);
+    background-color: color($color-background, 400);
+    @include flexCenter;
+  }
+
+  .gameContainer {
+    width: 100%;
+    height: calc(100vh - #{spacing(15)});
+    @include flexRow(lg);
+    @include padding(lg);
+
+    .questionSection {
+      flex: 7;
+      @include flexColumn(lg);
+      background-color: color($color-background, 400);
+      border-radius: rounded(xl);
+      @include padding(lg);
+      position: relative;
+
+      .questionInfo {
+        @include flexRow(md);
+        @include flexCenter;
+        @include paddingBottom(md);
+        border-bottom: 2px solid color($color-background, 300);
+
+        .questionNumber,
+        .category,
+        .difficulty {
+          @include font-share-tech-mono(md);
+          color: color($color-background, 200);
+        }
+
+        .difficulty {
+          color: color($color-primary, 400);
+        }
+      }
+
+      .questionText {
+        @include paddingY(lg);
+        text-align: center;
+
+        h2 {
+          @include font-share-tech-mono(3xl);
+          color: color($color-background, 50);
+          margin: 0;
+        }
+      }
+
+      .answersGrid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: spacing(md);
+
+        .answerOption {
+          position: relative;
+          @include padding(lg);
+          @include flexCenter;
+          border-radius: rounded(lg);
+          cursor: pointer;
+          transition: all 0.3s ease;
+          border: 3px solid transparent;
+
+          &.yellow { 
+            background-color: #fbbf24; 
+            color: #78350f; 
+          }
+          &.blue { 
+            background-color: #60a5fa; 
+            color: #1e3a8a; 
+          }
+          &.red { 
+            background-color: #f87171; 
+            color: #7f1d1d; 
+          }
+          &.green { 
+            background-color: #34d399; 
+            color: #064e3b; 
+          }
+
+          &:hover:not(.disabled) {
+            transform: scale(1.02);
+          }
+
+          &:active:not(.disabled) {
+            transform: scale(0.98);
+          }
+
+          &.selected {
+            border-color: color($color-background, 50);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+          }
+
+          &.correct {
+            border-color: color($color-success, 400);
+            box-shadow: 0 0 20px color($color-success, 400);
+          }
+
+          &.incorrect {
+            opacity: 0.5;
+          }
+
+          &.disabled {
+            cursor: not-allowed;
+          }
+
+          .answerNumber {
+            position: absolute;
+            top: spacing(sm);
+            left: spacing(sm);
+            @include font-share-tech-mono(2xl);
+            font-weight: bold;
+          }
+
+          .answerText {
+            @include font-share-tech-mono(lg);
+            text-align: center;
+          }
+        }
+      }
+
+      .resultFeedback {
+        position: absolute;
+        bottom: spacing(lg);
+        left: 50%;
+        transform: translateX(-50%);
+        @include padding(lg);
+        border-radius: rounded(lg);
+        @include flexRow(md);
+        @include flexCenter;
+        background-color: color($color-background, 900, 0.95);
+        border: 3px solid;
+
+        &.correct {
+          border-color: color($color-success, 400);
+        }
+
+        &.incorrect {
+          border-color: color($color-error, 400);
+        }
+
+        .resultIcon {
+          @include font-share-tech-mono(4xl);
+          
+          .correct & {
+            color: color($color-success, 400);
+          }
+
+          .incorrect & {
+            color: color($color-error, 400);
+          }
+        }
+
+        .resultText {
+          h3, p {
+            @include font-share-tech-mono(lg);
+            color: color($color-background, 50);
+            margin: spacing(1);
+          }
+        }
+      }
+    }
+
+    .sidebar {
+      flex: 3;
+      @include flexColumn(lg);
+
+      .progressSection,
+      .leaderboardSection {
+        background-color: color($color-background, 400);
+        border-radius: rounded(xl);
+        @include padding(md);
+      }
+
+      .progressSection {
+        flex: 0 0 auto;
+      }
+
+      .leaderboardSection {
+        flex: 1;
+        overflow: hidden;
+      }
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

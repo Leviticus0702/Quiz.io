@@ -1,0 +1,22 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.timerBar {
+  position: absolute;
+  width: var(--progress);
+  height: spacing(1);
+  background-color: color($color-background, 50);
+  top: 0; left: 0;
+}
+
+.timerLabel {
+  @include font-share-tech-mono(2xl);
+  color: color($color-background, 50);
+  position: absolute;
+  top: spacing(5);
+  right: spacing(5);
+
+  @include respond-to(mobile) {
+    @include font-share-tech-mono(xl);
+  }
+}

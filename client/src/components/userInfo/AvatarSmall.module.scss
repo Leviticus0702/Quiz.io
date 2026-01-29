@@ -1,0 +1,72 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.avatarContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  
+  // Container is responsive to parent size
+  min-width: 40px;  // Minimum usable size
+  min-height: 40px; // Minimum usable size
+
+  .shadow {
+    position: absolute;
+    left: 53%;
+    transform: translateX(-50%);
+    bottom: 15%;
+    background-color: color($color-background, 300);
+    height: 8%; // Relative to container height
+    width: 50%;
+    border-radius: 100%;
+  }
+
+  .avatarImage {
+    position: absolute;
+    width: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .clothesImage {
+    position: absolute;
+    width: 45%;
+    top: 50%;
+    left: 52%;
+    transform: translate(-50%, -8%);
+  }
+}
+
+// Responsive sizing for different use cases
+.avatarContainer {
+  // Small sizes (like in lists or cards)
+  &.small {
+    width: 40px;
+    height: 40px;
+  }
+
+  // Medium sizes (like in headers)
+  &.medium {
+    width: 60px;
+    height: 60px;
+  }
+
+  // Large small (oxymoron but useful)
+  &.large {
+    width: 80px;
+    height: 80px;
+  }
+
+  // Disable animations for very small avatars
+  &.small, &.tiny {
+    .avatarImage,
+    .clothesImage {
+      animation: none;
+    }
+    
+    .shadow {
+      animation: none;
+    }
+  }
+}

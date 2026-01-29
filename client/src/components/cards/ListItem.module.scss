@@ -1,0 +1,13 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.listItem {
+  @include flexRow(md);
+  justify-content: space-between;
+  align-items: center;
+  @include font-share-tech-mono(md);
+  background-color: color($color-background, 500, 0.5);
+  border-radius: rounded(md);
+  @include paddingY(sm);
+  @include paddingX(md);
+}

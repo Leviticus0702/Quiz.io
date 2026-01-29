@@ -1,0 +1,69 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.tag {
+  width: max-content;
+  @include paddingX(sm);
+  @include paddingY(xs);
+  border-radius: rounded(md);
+  background-color: transparent;
+  border: 1px solid color($color-background, 50);
+  @include flexRow(sm);
+  @include flexCenter;
+  transition: all 0.3s ease;
+  @include font-share-tech-mono(sm);
+
+  .text {
+    padding: 0; margin: 0;
+    color: color($color-background, 50);
+    text-wrap: nowrap;
+    transition: all 0.3s ease;
+  }
+
+  .cancel {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: color($color-background, 50);
+    height: 100%;
+    max-height: spacing(md);
+    aspect-ratio: 1 / 1;
+    padding: 0; margin: 0;
+    position: relative;
+    left: spacing(xs);
+    transition: all 0.3s ease;
+
+    .icon {
+      width: 80%;
+      height: 80%;
+      color: color($color-background, 50);
+      transition: all 0.3s ease;
+    }
+
+    &:hover {
+      color: color($color-error, 300);
+      background-color: transparent;
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &:hover {
+    background-color: color($color-background, 50);
+    transform: scale(1.05);
+
+    .text {
+      color: color($color-primary, 800);
+    }
+
+    .cancel {
+      color: color($color-primary, 800);
+
+      .icon {
+        color: color($color-primary, 800);
+      }
+    }
+  }
+}

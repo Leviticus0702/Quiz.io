@@ -1,0 +1,51 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.userScoreContainer {
+  background-color: color($color-background, 500, 0.5);
+  @include flexRow(md);
+  @include flexCenter;
+  height: 60%;
+  width: max-content;
+  @include padding(md);
+  border-radius: rounded(lg);
+
+  @include respond-to(mobile) {
+    @include padding(sm);
+    @include flexRow(sm);
+  }
+
+  .rankIcon {
+    font-size: spacing(10);
+
+    @include respond-to(mobile) {
+      font-size: spacing(7);
+    }
+  }
+
+  .scoreDetails {
+    @include flexColumn(xs);
+    @include flexCenter;
+
+    .scoreLabel {
+      @include font-share-tech-mono(md);
+      color: color($color-background, 50);
+      white-space: nowrap;
+
+      @include respond-to(mobile) {
+        @include font-share-tech-mono(sm);
+        margin: 0; padding: 0;
+      }
+    }
+
+    .scoreValue {
+      @include font-share-tech-mono(2xl);
+      color: color($color-background, 50);
+
+      @include respond-to(mobile) {
+        @include font-share-tech-mono(xl);
+        margin: 0; padding: 0;
+      }
+    }
+  }
+}

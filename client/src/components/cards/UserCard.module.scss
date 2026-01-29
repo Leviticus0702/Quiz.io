@@ -1,0 +1,33 @@
+@use '../../styles/styles' as *;
+@use '../../styles/globals' as *;
+
+.container {
+  @include flexColumn;
+  @include flexCenter;
+  @include padding(md);
+  border-radius: rounded(lg);
+  background-color: color($color-background, 400);
+  width: min-content;
+  transition: all 0.2s ease-in-out;
+  border: 2px solid transparent;
+
+  .avatar {
+    .image {
+      width: 100%;
+      border-radius: rounded(full);
+      object-fit: cover;
+    }
+  }
+
+  .username {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 50);
+    margin-top: spacing(sm);
+    text-align: center;
+  }
+
+  &:hover {
+    border-color: color($color-primary, 650);
+    background-color: color($color-background, 600);
+  }
+}

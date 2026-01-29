@@ -1,0 +1,60 @@
+@use '../../styles/styles' as *; 
+@use '../../styles/globals' as *;
+
+.userStatsContainer {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  @include flexRow();
+  justify-content: space-around;
+  align-items: center;
+
+  &.small {
+    .statItem {
+      .statValue {
+        @include font-share-tech-mono(xl);
+
+        @include respond-to(mobile) {
+          @include font-share-tech-mono(lg);
+        }
+      }
+
+      .statLabel {
+        @include font-share-tech-mono(sm);
+
+        @include respond-to(mobile) {
+          @include font-share-tech-mono(xs);
+          white-space: wrap;
+        }
+      }
+    }
+  }
+
+
+  .statItem {
+    @include flexColumn(xs);
+    align-items: center;
+    justify-content: center;
+
+    .statValue {
+      @include font-share-tech-mono(2xl);
+      color: color($color-background, 50);
+      margin: 0;
+
+      @include respond-to(mobile) {
+        @include font-share-tech-mono(lg);
+      }
+    }
+
+    .statLabel {
+      @include font-share-tech-mono(md);
+      color: color($color-background, 50, 0.8);
+      margin: 0;
+
+      @include respond-to(mobile) {
+        @include font-share-tech-mono(sm);
+        white-space: wrap;
+      }
+    }
+  }
+}

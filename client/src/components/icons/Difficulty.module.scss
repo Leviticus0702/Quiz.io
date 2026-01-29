@@ -1,0 +1,19 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+@use '../../styles/colors' as *;
+
+.difficultyContainer {
+  @include flexRow(sm);
+  @include flexCenter;
+  color: color($color-background, 50);
+  fill: $color-gold;
+
+  .fullStar, .halfStar, .emptyStar {
+    fill: inherit;
+  }
+
+  .ratingText, .labelText {
+    @include font-share-tech-mono(md);
+    color: inherit;
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "proj2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:launch": "prisma studio",
+    "db:load": "node seed.js",
+    "db:run": "npm run db:generate && npm run db:push  && npm run db:load && npm run db:launch",
+    "dev": "npm run db:run",
+    "build": "echo \"no build script\"",
+    "start": "echo \"no start script\"",
+    "test": "echo \"no test script\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "javascript": "^1.0.0",
+    "jsx": "^0.9.89",
+    "prisma": "^6.17.1"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.17.1"
+  }
+}

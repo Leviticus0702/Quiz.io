@@ -1,0 +1,94 @@
+@use '../../styles/globals' as *;
+@use '../../styles/styles' as *;
+
+.title {
+  color: color($color-background, 50);
+  text-decoration: underline;
+  text-align: left;
+  margin-top: 0;
+}
+
+.header {
+  @include flexRow(md);
+  justify-content: space-around;
+  align-items: center;
+  @include paddingX(md);
+  @include paddingY(sm);
+  width: 100%;
+  color: color($color-background, 200);
+  background-color: color($color-primary, 500, 0.3);
+  margin-bottom: spacing(2);
+  border-radius: rounded(md);
+
+  .date, .rank, .entry {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 50);
+    width: 20%;
+    text-align: center;
+  }
+}
+
+.leaderboardContainer {
+  overflow-y: scroll;
+  overflow-x: hidden;
+  @include flexColumn;
+  flex: 1 1 auto;
+  height: 0; /* This forces the flex item to respect the parent's height constraint */
+
+  @include respond-to(mobile) {
+    overflow: auto;
+  }
+
+  .error {
+    background-color: color($color-error, 500, 0.2);
+    border-radius: rounded(md);
+    color: color($color-error, 300);
+    @include paddingX(md);
+    @include paddingY(sm);
+  }
+
+  .leaderboardEntry {
+    justify-content: space-around;
+    color: color($color-background, 50);
+
+    &:nth-child(odd) {
+      background-color: color($color-background, 500, 0.5);
+    }
+
+    &:nth-child(even) {
+      background-color: color($color-background, 500, 0);
+    }
+
+    .date {
+      @include font-share-tech-mono(md);
+      color: color($color-background, 200);
+    }
+
+    .rank {
+      @include font-share-tech-mono(md);
+      .rankIcon {
+        width: spacing(5);
+        height: spacing(5);
+      }
+    }
+
+    .entry {
+      @include font-share-tech-mono(md);
+      color: color($color-background, 50);
+    }
+  }
+
+  &::-webkit-scrollbar {
+    width: spacing(2);
+    height: spacing(2);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: color($color-primary, 500);
+    border-radius: rounded(full);
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: color($color-background, 500, 0.2);
+  }
+}

@@ -1,0 +1,57 @@
+@use 'sass:map';
+
+// =============
+// THEME VARIABLES
+// =============
+
+// You can easily add new color schemes here
+// $themes: (
+//   'blue': (
+//     'primary': #0066cc,
+//     'primary-hover': #0052a3,
+//     'secondary': #4da6ff,
+//   ),
+//   'green': (
+//     'primary': #10b981,
+//     'primary-hover': #059669,
+//     'secondary': #34d399,
+//   ),
+//   'purple': (
+//     'primary': #8b5cf6,
+//     'primary-hover': #7c3aed,
+//     'secondary': #a78bfa,
+//   ),
+//   'orange': (
+//     'primary': #f59e0b,
+//     'primary-hover': #d97706,
+//     'secondary': #fbbf24,
+//   )
+// );
+
+// =============
+// THEME MIXIN
+// =============
+
+// @mixin apply-theme($theme-name) {
+//   $theme: map.get($themes, $theme-name);
+  
+//   @if $theme {
+//     --color-primary: #{map.get($theme, 'primary')};
+//     --color-primary-hover: #{map.get($theme, 'primary-hover')};
+//     --color-secondary: #{map.get($theme, 'secondary')};
+//   }
+// }
+
+// =============
+// THEME CLASSES
+// =============
+
+// @each $theme-name, $theme-colors in $themes {
+//   [data-color-scheme="#{$theme-name}"] {
+//     @include apply-theme($theme-name);
+//   }
+  
+//   .theme-#{$theme-name} {
+//     @include apply-theme($theme-name);
+//   }
+// }

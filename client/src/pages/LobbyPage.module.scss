@@ -1,0 +1,301 @@
+@use '../styles/globals' as *;
+@use '../styles/styles' as *;
+
+.lobbyContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  @include flexCenter;
+  z-index: $z-index-high;
+
+  @include respond-to(mobile) {
+    height: 100dvh;
+    width: 100dvw;
+  }
+
+  .lobbyCard {
+    width: 80%;
+    max-width: 1000px;
+    height: 80%;
+    background-color: color($color-background, 400);
+    border-radius: rounded(xl);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    @include padding(lg);
+    @include flexColumn(lg);
+    position: relative;
+    overflow: hidden;
+
+    @include respond-to(mobile) {
+      width: 100%;
+      height: 100%;
+      @include padding(md);
+      border-radius: 0;
+      background-color: color($color-background, 500, 0.5);
+      @include flexColumn(md);
+    }
+
+    .lobbyHeader {
+      @include flexRow;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid color($color-background, 300);
+      @include paddingBottom(md);
+
+      @include respond-to(mobile) {
+        @include paddingBottom(sm);
+      }
+
+      .title {
+        @include font-share-tech-mono(3xl);
+        color: color($color-background, 50);
+        margin: 0;
+
+        @include respond-to(mobile) {
+          @include font-share-tech-mono(2xl);
+        }
+      }
+
+      .connectionStatus {
+        
+        .connected {
+          color: color($color-success, 400);
+          @include font-share-tech-mono(md);
+        }
+
+        .disconnected {
+          color: color($color-error, 400);
+          @include font-share-tech-mono(md);
+        }
+      }
+    }
+
+    .countdownOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: color($color-background, 900, 0.5);
+      @include flexRow(lg);
+      @include flexCenter;
+      z-index: $z-index-modal;
+
+      @include respond-to(mobile) {
+        @include flexColumn(md);
+      }
+
+      .loader {
+        height: spacing(10);
+      }
+
+      h2 {
+        @include font-share-tech-mono(5xl);
+        color: color($color-primary, 400);
+
+        @include respond-to(mobile) {
+          @include font-share-tech-mono(3xl);
+        }
+      }
+    }
+
+    .playersSection {
+      flex: 1;
+      @include flexColumn(md);
+      overflow: hidden;
+
+      .sectionTitle {
+        @include font-share-tech-mono(xl);
+        color: color($color-background, 100);
+        margin: 0;
+      }
+
+      .playersList {
+        flex: 1;
+        overflow-y: auto;
+        @include flexColumn(sm);
+
+        .playerCard {
+          @include flexRow(md);
+          align-items: center;
+          @include padding(md);
+          background-color: color($color-background, 400, 0.3);
+          border-radius: rounded(lg);
+          border: 2px solid color($color-background, 300);
+          transition: all 0.3s ease;
+
+          @include respond-to(mobile) {
+            background-color: color($color-background, 400);
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: spacing(sm);
+            @include paddingY(sm);
+          }
+
+          &.ready {
+            border-color: color($color-success, 400);
+            background-color: color($color-success, 900, 0.2);
+
+            @include respond-to(mobile) {  
+              background-color: color($color-success, 900, 0.9);
+            }
+          }
+
+          .avatar {
+            width: spacing(lg);
+            height: spacing(lg);
+            border-radius: rounded(full);
+            background-color: color($color-background, 300);
+          }
+
+          .playerInfo {
+            flex: 1;
+            @include flexRow(sm);
+            align-items: center;
+            @include marginLeftAuto;
+
+            .username {
+              @include font-share-tech-mono(lg);
+              color: color($color-background, 50);
+            }
+
+            .youBadge {
+              @include font-share-tech-mono(sm);
+              color: color($color-primary, 400);
+              background-color: color($color-primary, 900, 0.3);
+              @include padding(xs);
+              border-radius: rounded(md);
+            }
+          }
+
+          .readyStatus {
+            @include respond-to(mobile) {
+              margin-right: auto
+            }
+
+            .readyBadge {
+              @include font-share-tech-mono(md);
+              color: color($color-success, 400);
+              background-color: color($color-success, 900, 0.3);
+              @include paddingX(sm);
+              @include paddingY(xs);
+              border-radius: rounded(md);
+            }
+
+            .notReadyBadge {
+              @include font-share-tech-mono(md);
+              color: color($color-background, 300);
+              background-color: color($color-background, 300, 0.2);
+              @include paddingX(sm);
+              @include paddingY(xs);
+              border-radius: rounded(md);
+            }
+          }
+        }
+
+        // Scrollbar styles
+        &::-webkit-scrollbar {
+          width: spacing(2);
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background-color: color($color-primary, 500);
+          border-radius: rounded(full);
+        }
+
+        &::-webkit-scrollbar-track {
+          background-color: color($color-background, 300, 0.2);
+        }
+      }
+    }
+
+    .lobbyActions {
+      @include flexRow(md);
+      @include flexCenter;
+      border-top: 2px solid color($color-background, 300);
+      @include paddingTop(md);
+
+      @include respond-to(mobile) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        @include paddingTop(sm);
+      }
+
+      .button {
+        flex: 1;
+        @include padding(md);
+        @include font-share-tech-mono(lg);
+        border: none;
+        border-radius: rounded(lg);
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        @include respond-to(mobile) {
+          @include paddingX(md);
+          @include paddingY(sm);
+        }
+
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        &:hover:not(:disabled) {
+          transform: scale(1.05);
+        }
+
+        &:active:not(:disabled) {
+          transform: scale(0.95);
+        }
+      }
+
+      .readyButton {
+        background-color: color($color-primary, 500);
+        color: color($color-background, 950);
+
+        &.ready {
+          background-color: color($color-success, 500);
+        }
+
+        &:hover:not(:disabled) {
+          background-color: color($color-primary, 400);
+        }
+
+        &.ready:hover:not(:disabled) {
+          background-color: color($color-success, 400);
+        }
+      }
+
+      .startButton {
+        background-color: color($color-success, 500);
+        color: color($color-background, 950);
+
+        &:hover:not(:disabled) {
+          background-color: color($color-success, 400);
+        }
+      }
+
+      .leaveButton {
+        background-color: color($color-error, 500);
+        color: color($color-background, 50);
+
+        &:hover:not(:disabled) {
+          background-color: color($color-error, 400);
+        }
+      }
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}

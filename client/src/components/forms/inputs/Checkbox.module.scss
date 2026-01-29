@@ -1,0 +1,52 @@
+@use '../../../styles/styles' as *;
+@use '../../../styles/globals' as *;
+
+.container {
+  @include flexRow(md);
+  justify-content: flex-start;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+
+  .checkbox {
+    background-color: color($color-background, 450);
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    min-height: spacing(md);
+    border-radius: rounded(sm);
+
+    &:hover {
+      outline: 2px solid color($color-primary, 300);
+    }
+
+    .checkIcon {
+      opacity: 0;
+      color: color($color-background, 50);
+      width: spacing(3);
+      height: spacing(3);
+      transition: all 0.2s ease;
+
+      &.checked {
+        opacity: 1;
+      }
+    }
+  }
+
+  .label {
+    @include font-share-tech-mono(md);
+    color: color($color-background, 50);
+    user-select: none;
+    cursor: pointer;
+    
+    // Add hover effect for label
+    .container:hover & {
+      color: color($color-background, 100);
+    }
+    
+    // Disabled state for label
+    .container.disabled & {
+      color: color($color-background, 300);
+      cursor: not-allowed;
+    }
+  }
+}
